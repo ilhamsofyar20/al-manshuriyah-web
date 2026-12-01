@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#16A34A" />
+      <stop offset="100%" stop-color="#14532D" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="30" y1="20" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <!-- Outer Islamic Shield -->
+  <path
+    d="M60 8L102 24V58C102 85.5 83.2 104.2 60 112C36.8 104.2 18 85.5 18 58V24L60 8Z"
+    fill="url(#shieldGrad)"
+    stroke="#F59E0B"
+    stroke-width="3.5"
+  />
+  <!-- Inner Arch -->
+  <path
+    d="M60 18L92 30.5V58C92 79.5 77.6 94.5 60 101.2C42.4 94.5 28 79.5 28 58V30.5L60 18Z"
+    fill="#FFFDF7"
+    fill-opacity="0.1"
+    stroke="#FEF3C7"
+    stroke-opacity="0.35"
+    stroke-width="1.5"
+  />
+  <!-- Star & Crescent -->
+  <path
+    d="M60 27L62.6 33.4L69.5 34L64.3 38.5L65.9 45.2L60 41.6L54.1 45.2L55.7 38.5L50.5 34L57.4 33.4L60 27Z"
+    fill="url(#goldGrad)"
+  />
+  <!-- Open Book -->
+  <path
+    d="M35 55C43 52 52 53.5 60 59C68 53.5 77 52 85 55V80C77 77 68 78.5 60 84C52 78.5 43 77 35 80V55Z"
+    fill="#FFFDF7"
+  />
+  <path d="M60 59V84" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M41 62C46 60.5 51.5 61.5 56 64.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+  <path d="M41 69C46 67.5 51.5 68.5 56 71.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+  <path d="M79 62C74 60.5 68.5 61.5 64 64.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+  <path d="M79 69C74 67.5 68.5 68.5 64 71.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" />
+  <!-- Three Pillars Dots (MI, MTs, MA) -->
+  <circle cx="48" cy="91" r="2.8" fill="#FBBF24" />
+  <circle cx="60" cy="93.5" r="2.8" fill="#FBBF24" />
+  <circle cx="72" cy="91" r="2.8" fill="#FBBF24" />
+</svg>
