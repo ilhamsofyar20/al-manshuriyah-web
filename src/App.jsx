@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SchoolDataProvider } from './context/SchoolDataContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloating from './components/WhatsAppFloating';
 import HomePage from './pages/HomePage';
 import ProfilePage from './pages/ProfilePage';
+import StaffPage from './pages/StaffPage';
+import AchievementsPage from './pages/AchievementsPage';
 import UnitPage from './pages/UnitPage';
 import PpdbPage from './pages/PpdbPage';
 import NewsPage from './pages/NewsPage';
@@ -32,7 +34,10 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/profil" element={<ProfilePage />} />
-              <Route path="/jenjang/:unitId" element={<UnitPage />} />
+              <Route path="/profil/guru-staff" element={<StaffPage />} />
+              <Route path="/program" element={<UnitPage />} />
+              <Route path="/prestasi" element={<AchievementsPage />} />
+              <Route path="/jenjang/:unitId" element={<Navigate to="/program" replace />} />
               <Route path="/ppdb" element={<PpdbPage />} />
               <Route path="/galeri" element={<GalleryPage />} />
               <Route path="/berita" element={<NewsPage />} />

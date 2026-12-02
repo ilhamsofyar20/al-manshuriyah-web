@@ -5,14 +5,14 @@ import GalleryModal from '../components/GalleryModal';
 
 export default function GalleryPage() {
   const { galleryItems } = useSchoolData();
-  const [category, setCategory] = useState('Semua');
+  const [selectedTag, setSelectedTag] = useState('Semua');
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const categories = ['Semua', 'Yayasan', 'MI', 'MTs', 'MA'];
+  const uniqueTags = ['Semua', ...Array.from(new Set(galleryItems.map((g) => g.tag).filter(Boolean)))];
   const filtered =
-    category === 'Semua'
+    selectedTag === 'Semua'
       ? galleryItems
-      : galleryItems.filter((item) => item.category === category);
+      : galleryItems.filter((item) => item.tag === selectedTag);
 
   return (
     <div className="bg-[#FFFDF7] min-h-[75vh]">
@@ -24,11 +24,11 @@ export default function GalleryPage() {
             Dokumentasi Aktivitas
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
-            Galeri Kegiatan Al-Manshuriyah
+            Galeri Kegiatan MTs Al-Manshuriyah
           </h1>
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
-            Momen pembelajaran, tahfidz, praktikum sains, ekstrakurikuler, hingga prestasi siswa
-            di lingkungan Yayasan, MI, MTs, dan MA.
+            Momen pembelajaran, praktikum IPA, informatika, kepramukaan, hingga prestasi siswa-siswi
+            MTs Al-Manshuriyah.
           </p>
         </div>
       </section>
@@ -37,21 +37,21 @@ export default function GalleryPage() {
         {/* Filter Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
+            {uniqueTags.map((tag) => (
               <button
-                key={cat}
+                key={tag}
                 type="button"
                 onClick={() => {
-                  setCategory(cat);
+                  setSelectedTag(tag);
                   setActiveIndex(null);
                 }}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                  category === cat
+                  selectedTag === tag
                     ? 'bg-sky-600 text-white shadow-xs'
                     : 'bg-white text-slate-600 border border-amber-200 hover:bg-sky-50'
                 }`}
               >
-                {cat}
+                {tag}
               </button>
             ))}
           </div>
@@ -78,9 +78,6 @@ export default function GalleryPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                 <div className="absolute top-3 left-3 flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-full bg-sky-600/95 text-white text-[11px] font-bold shadow-xs">
-                    {item.category}
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full bg-white/90 text-slate-800 text-[11px] font-bold">
                     {item.tag}
                   </span>
                 </div>
@@ -105,14 +102,6 @@ export default function GalleryPage() {
               </figcaption>
             </figure>
           ))}
-        </div>
-
-        {/* Info penggantian foto */}
-        <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-xs sm:text-sm text-sky-900">
-          <strong>Catatan Pengelola:</strong> Foto di atas adalah ilustrasi contoh. Untuk mengganti
-          dengan dokumentasi asli sekolah, cukup simpan foto Anda ke folder{' '}
-          <code>public/images/gallery/</code> dan perbarui daftar <code>galleryItems</code> di{' '}
-          <code>src/data/schoolData.js</code>.
         </div>
       </div>
 

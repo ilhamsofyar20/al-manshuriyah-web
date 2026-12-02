@@ -11,14 +11,14 @@ const statusOptions = [
 ];
 
 export default function AdminPpdbTab({ onNotify }) {
-  const { ppdbRegistrations, units, updatePpdbRegistrationStatus, deletePpdbRegistration } =
+  const { ppdbRegistrations, mtsUnit, updatePpdbRegistrationStatus, deletePpdbRegistration } =
     useSchoolData();
-  const [filterUnit, setFilterUnit] = useState('all');
+  const [filterStatus, setFilterStatus] = useState('all');
 
   const filtered =
-    filterUnit === 'all'
+    filterStatus === 'all'
       ? ppdbRegistrations
-      : ppdbRegistrations.filter((r) => r.unit_id === filterUnit);
+      : ppdbRegistrations.filter((r) => r.status === filterStatus);
 
   const handleStatusChange = async (id, nextStatus) => {
     try {
@@ -42,30 +42,38 @@ export default function AdminPpdbTab({ onNotify }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900">Rekap Pendaftar PPDB Masuk</h2>
+          <h2 className="text-xl font-extrabold text-slate-900">
+            Rekap Pendaftar PPDB {mtsUnit.name}
+          </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            Calon siswa yang mengisi formulir di halaman PPDB otomatis tercatat di sini.
+            Calon siswa baru yang mengisi formulir PPDB otomatis tercatat di sini.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {[
-            { id: 'all', label: `Semua (${ppdbRegistrations.length})` },
-            { id: 'mi', label: 'MI' },
-            { id: 'mts', label: 'MTs' },
-            { id: 'ma', label: 'MA' },
-          ].map((tab) => (
+          <button
+            type="button"
+            onClick={() => setFilterStatus('all')}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+              filterStatus === 'all'
+                ? 'bg-sky-600 text-white'
+                : 'bg-white border border-amber-200 text-slate-600 hover:bg-sky-50'
+            }`}
+          >
+            Semua ({ppdbRegistrations.length})
+          </button>
+          {statusOptions.map((st) => (
             <button
-              key={tab.id}
+              key={st.value}
               type="button"
-              onClick={() => setFilterUnit(tab.id)}
+              onClick={() => setFilterStatus(st.value)}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                filterUnit === tab.id
+                filterStatus === st.value
                   ? 'bg-sky-600 text-white'
                   : 'bg-white border border-amber-200 text-slate-600 hover:bg-sky-50'
               }`}
             >
-              {tab.label}
+              {st.label}
             </button>
           ))}
         </div>
@@ -74,7 +82,7 @@ export default function AdminPpdbTab({ onNotify }) {
       {filtered.length === 0 ? (
         <div className="rounded-2xl bg-white border border-amber-200 p-10 text-center space-y-2">
           <UserCheck className="w-8 h-8 text-sky-400 mx-auto" />
-          <p className="font-bold text-slate-700 text-sm">Belum ada pendaftar masuk</p>
+          <p className="font-bold text-slate-700 text-sm">Belum ada data pendaftar</p>
           <p className="text-xs text-slate-500">
             Saat orang tua mengirim formulir di halaman PPDB, datanya akan muncul di tabel ini.
           </p>
@@ -84,8 +92,7 @@ export default function AdminPpdbTab({ onNotify }) {
           <table className="w-full text-left text-sm">
             <thead className="bg-sky-50 text-xs uppercase text-sky-900 border-b border-sky-100">
               <tr>
-                <th className="px-4 py-3 font-bold">Jenjang</th>
-                <th className="px-4 py-3 font-bold">Calon Siswa & Asal</th>
+                <th className="px-4 py-3 font-bold">Calon Siswa & Asal SD/MI</th>
                 <th className="px-4 py-3 font-bold">Orang Tua & Kontak</th>
                 <th className="px-4 py-3 font-bold">Status</th>
                 <th className="px-4 py-3 font-bold text-right">Aksi</th>
@@ -93,19 +100,11 @@ export default function AdminPpdbTab({ onNotify }) {
             </thead>
             <tbody className="divide-y divide-amber-100">
               {filtered.map((row) => {
-                const unit = units[row.unit_id] || units.mi;
                 const currentStatus =
                   statusOptions.find((s) => s.value === row.status) || statusOptions[0];
                 const cleanPhone = String(row.parent_phone || '').replace(/^0/, '62');
                 return (
                   <tr key={row.id} className="hover:bg-sky-50/40">
-                    <td className="px-4 py-3.5 align-top">
-                      <span
-                        className={`inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${unit.badgeClass}`}
-                      >
-                        {unit.code}
-                      </span>
-                    </td>
                     <td className="px-4 py-3.5 align-top">
                       <p className="font-bold text-slate-900">{row.student_name}</p>
                       <p className="text-xs text-slate-500">Asal: {row.origin_school}</p>
@@ -135,7 +134,7 @@ export default function AdminPpdbTab({ onNotify }) {
                         <a
                           href={buildWhatsAppUrl(
                             cleanPhone,
-                            `Assalamu'alaikum Bapak/Ibu ${row.parent_name}, menindaklanjuti pendaftaran PPDB ${unit.code} untuk ananda ${row.student_name}.`
+                            `Assalamu'alaikum Bapak/Ibu ${row.parent_name}, menindaklanjuti pendaftaran PPDB ${mtsUnit.name} untuk ananda ${row.student_name}.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"

@@ -3,7 +3,6 @@ import { Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 
 const emptyForm = {
-  category: 'Yayasan',
   date: new Date().toLocaleDateString('id-ID', {
     day: '2-digit',
     month: 'long',
@@ -24,7 +23,6 @@ export default function AdminNewsTab({ onNotify }) {
   const startEdit = (item) => {
     setEditingId(item.id);
     setForm({
-      category: item.category,
       date: item.date,
       title: item.title,
       excerpt: item.excerpt,
@@ -42,7 +40,7 @@ export default function AdminNewsTab({ onNotify }) {
     e.preventDefault();
     setSaving(true);
     try {
-      await saveNewsItem(form, editingId);
+      await saveNewsItem({ ...form, category: 'MTs' }, editingId);
       onNotify(editingId ? 'Berita berhasil diperbarui.' : 'Berita baru berhasil diterbitkan.');
       resetForm();
     } catch (err) {
@@ -71,7 +69,7 @@ export default function AdminNewsTab({ onNotify }) {
       >
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold text-slate-900">
-            {editingId ? 'Edit Berita' : 'Tambah Berita Baru'}
+            {editingId ? 'Edit Berita MTs' : 'Tambah Berita Baru'}
           </h2>
           {editingId && (
             <button
@@ -85,31 +83,15 @@ export default function AdminNewsTab({ onNotify }) {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">Kategori</label>
-            <select
-              value={form.category}
-              onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
-            >
-              {['Yayasan', 'MI', 'MTs', 'MA'].map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
-            <input
-              type="text"
-              required
-              value={form.date}
-              onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
-            />
-          </div>
+        <div>
+          <label className="block text-xs font-bold text-slate-600 mb-1">Tanggal</label>
+          <input
+            type="text"
+            required
+            value={form.date}
+            onChange={(e) => setForm({ ...form, date: e.target.value })}
+            className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
+          />
         </div>
 
         <div>
@@ -119,7 +101,7 @@ export default function AdminNewsTab({ onNotify }) {
             required
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            placeholder="Contoh: Kegiatan Pesantren Kilat Ramadhan"
+            placeholder="Contoh: Kegiatan Pesantren Kilat Ramadhan MTs"
             className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
           />
         </div>
@@ -162,7 +144,7 @@ export default function AdminNewsTab({ onNotify }) {
       {/* Daftar Berita */}
       <div className="lg:col-span-7 space-y-3">
         <h2 className="text-lg font-extrabold text-slate-900">
-          Daftar Berita ({newsItems.length})
+          Daftar Berita MTs ({newsItems.length})
         </h2>
         {newsItems.map((item) => (
           <div
@@ -172,7 +154,7 @@ export default function AdminNewsTab({ onNotify }) {
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-xs">
                 <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">
-                  {item.category}
+                  MTs
                 </span>
                 <span className="text-slate-500">{item.date}</span>
               </div>

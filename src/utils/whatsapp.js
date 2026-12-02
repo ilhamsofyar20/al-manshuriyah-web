@@ -10,10 +10,9 @@ export function buildWhatsAppUrl(phoneNumber, message) {
 }
 
 /**
- * Menghasilkan pesan PPDB terstruktur sesuai jenjang pilihan (MI, MTs, atau MA).
+ * Menghasilkan pesan PPDB terstruktur untuk MTs Al-Manshuriyah.
  */
 export function buildPpdbWhatsAppUrl({
-  unitId,
   studentName,
   originSchool,
   parentName,
@@ -21,14 +20,13 @@ export function buildPpdbWhatsAppUrl({
   notes,
   unitsMap = defaultUnits,
 }) {
-  const unit = unitsMap[unitId] || unitsMap.mi || defaultUnits.mi;
+  const unit = unitsMap?.mts || defaultUnits.mts;
   const lines = [
     `Assalamu'alaikum Admin PPDB *${unit.name}*,`,
     '',
     'Saya bermaksud mendaftarkan / menanyakan informasi PPDB Tahun Ajaran 2027/2028 dengan data berikut:',
-    `• *Jenjang Pilihan:* ${unit.code} (${unit.level})`,
     `• *Nama Calon Siswa:* ${studentName || '-'}`,
-    `• *Asal Sekolah:* ${originSchool || '-'}`,
+    `• *Asal Sekolah (SD/MI):* ${originSchool || '-'}`,
     `• *Nama Orang Tua/Wali:* ${parentName || '-'}`,
     `• *No. HP / WhatsApp:* ${parentPhone || '-'}`,
   ];

@@ -4,24 +4,24 @@ import { useSchoolData } from '../context/useSchoolData';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function WhatsAppFloating() {
-  const { foundationInfo, units } = useSchoolData();
+  const { foundationInfo, mtsUnit } = useSchoolData();
   const [open, setOpen] = useState(false);
 
   const contacts = [
     {
-      label: 'Sekretariat Yayasan',
-      sub: 'Informasi umum & kerjasama',
+      label: mtsUnit.adminName,
+      sub: 'Info pendaftaran & PPDB siswa baru',
+      phone: mtsUnit.whatsappAdmin,
+      badge: 'PPDB',
+      badgeClass: 'bg-amber-100 text-amber-900',
+    },
+    {
+      label: 'Tata Usaha / Sekretariat',
+      sub: 'Informasi umum, surat & tamu',
       phone: foundationInfo.whatsappCenter,
-      badge: 'Yayasan',
+      badge: 'TU MTs',
       badgeClass: 'bg-sky-100 text-sky-800',
     },
-    ...Object.values(units).map((u) => ({
-      label: u.adminName,
-      sub: `Info & PPDB ${u.code}`,
-      phone: u.whatsappAdmin,
-      badge: u.code,
-      badgeClass: u.badgeClass,
-    })),
   ];
 
   return (
@@ -30,8 +30,8 @@ export default function WhatsAppFloating() {
         <div className="mb-3 w-80 rounded-2xl bg-white shadow-2xl border border-sky-100 overflow-hidden">
           <div className="bg-sky-700 text-white px-4 py-3 flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold">Tanya Admin via WhatsApp</p>
-              <p className="text-xs text-sky-100">Pilih unit tujuan agar langsung terhubung</p>
+              <p className="text-sm font-bold">Tanya Admin MTs via WhatsApp</p>
+              <p className="text-xs text-sky-100">Terhubung langsung dengan tim kami</p>
             </div>
             <button
               type="button"

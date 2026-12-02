@@ -9,7 +9,7 @@ import {
 import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 import { SchoolDataContext } from './useSchoolData';
 
-const LOCAL_STORAGE_KEY = 'almanshuriyah_local_cms_v1';
+const LOCAL_STORAGE_KEY = 'mts_almanshuriyah_local_cms_v2';
 
 function loadLocalPreviewState() {
   try {
@@ -62,7 +62,7 @@ export function SchoolDataProvider({ children }) {
         })
       );
     } catch {
-      // Abaikan jika kuota localStorage penuh (misal upload foto base64 terlalu besar)
+      // Abaikan jika kuota localStorage penuh
     }
   }, [foundationInfo, units, newsItems, galleryItems, ppdbInfo, ppdbRegistrations]);
 
@@ -72,13 +72,21 @@ export function SchoolDataProvider({ children }) {
       const [newsRes, galleryRes, unitsRes, settingsRes] = await Promise.all([
         supabase.from('news').select('*').order('id', { ascending: false }),
         supabase.from('gallery').select('*').order('id', { ascending: false }),
-        supabase.from('units').select('*'),
+        supabase.from('units').select('*').eq('id', 'mts'),
         supabase.from('site_settings').select('*'),
       ]);
 
+      // Hanya tampilkan konten MTs / Yayasan (abaikan data lama MI/MA bila ada)
+      const validNews = (newsRes.data || []).filter(
+        (row) => row.category !== 'MI' && row.category !== 'MA'
+      );
+      const validGallery = (galleryRes.data || []).filter(
+        (row) => row.category !== 'MI' && row.category !== 'MA'
+      );
+
       const remoteFlags = {
-        news: Boolean(newsRes.data && newsRes.data.length > 0),
-        gallery: Boolean(galleryRes.data && galleryRes.data.length > 0),
+        news: validNews.length > 0,
+        gallery: validGallery.length > 0,
         units: Boolean(unitsRes.data && unitsRes.data.length > 0),
         settings: Boolean(settingsRes.data && settingsRes.data.length > 0),
       };
@@ -86,7 +94,7 @@ export function SchoolDataProvider({ children }) {
 
       if (remoteFlags.news) {
         setNewsItems(
-          newsRes.data.map((row) => ({
+          validNews.map((row) => ({
             id: row.id,
             category: row.category,
             date: row.date_label,
@@ -100,7 +108,7 @@ export function SchoolDataProvider({ children }) {
 
       if (remoteFlags.gallery) {
         setGalleryItems(
-          galleryRes.data.map((row) => ({
+          validGallery.map((row) => ({
             id: row.id,
             category: row.category,
             tag: row.tag,
@@ -112,14 +120,10 @@ export function SchoolDataProvider({ children }) {
         );
       }
 
-      if (remoteFlags.units) {
-        const mergedUnits = { ...defaultUnits };
-        unitsRes.data.forEach((row) => {
-          if (row.id && row.data) {
-            mergedUnits[row.id] = { ...defaultUnits[row.id], ...row.data, id: row.id };
-          }
+      if (remoteFlags.units && unitsRes.data[0]?.data) {
+        setUnits({
+          mts: { ...defaultUnits.mts, ...unitsRes.data[0].data, id: 'mts' },
         });
-        setUnits(mergedUnits);
       }
 
       if (remoteFlags.settings) {
@@ -191,32 +195,32 @@ export function SchoolDataProvider({ children }) {
     await supabase.auth.signOut();
   };
 
-  // --- SEED DATA AWAL KE SUPABASE ---
-  const seedInitialDataToSupabase = async () => {
+  // --- SINKRONISASI DATA KHUSUS MTs KE SUPABASE ---
+  const seedInitialDataToSupabase = async (replaceOldMultiUnit = false) => {
     if (!supabase) throw new Error('Supabase belum dikonfigurasi.');
 
-    // Seed site_settings
+    // Simpan pengaturan utama & unit MTs
     await supabase.from('site_settings').upsert([
       { key: 'foundation', data: defaultFoundationInfo },
       { key: 'ppdb', data: defaultPpdbInfo },
     ]);
 
-    // Seed units
-    await supabase.from('units').upsert(
-      Object.values(defaultUnits).map((u) => ({
-        id: u.id,
-        data: u,
-      }))
-    );
+    await supabase.from('units').upsert([{ id: 'mts', data: defaultUnits.mts }]);
 
-    // Seed news jika masih kosong
+    // Jika diminta bersih total dari sisa MI/MA atau tabel masih kosong
+    if (replaceOldMultiUnit) {
+      await supabase.from('units').delete().in('id', ['mi', 'ma']);
+      await supabase.from('news').delete().neq('id', 0);
+      await supabase.from('gallery').delete().neq('id', 0);
+    }
+
     const { count: newsCount } = await supabase
       .from('news')
       .select('*', { count: 'exact', head: true });
     if (!newsCount) {
       await supabase.from('news').insert(
         defaultNewsItems.map((n) => ({
-          category: n.category,
+          category: 'MTs',
           date_label: n.date,
           title: n.title,
           excerpt: n.excerpt,
@@ -226,14 +230,13 @@ export function SchoolDataProvider({ children }) {
       );
     }
 
-    // Seed gallery jika masih kosong
     const { count: galCount } = await supabase
       .from('gallery')
       .select('*', { count: 'exact', head: true });
     if (!galCount) {
       await supabase.from('gallery').insert(
         defaultGalleryItems.map((g) => ({
-          category: g.category,
+          category: 'MTs',
           tag: g.tag,
           date_label: g.date,
           title: g.title,
@@ -255,9 +258,11 @@ export function SchoolDataProvider({ children }) {
           .map((s) => s.trim())
           .filter(Boolean);
 
+    const safeCategory = 'MTs';
+
     if (supabase) {
       const row = {
-        category: payload.category,
+        category: safeCategory,
         date_label: payload.date,
         title: payload.title,
         excerpt: payload.excerpt,
@@ -276,12 +281,14 @@ export function SchoolDataProvider({ children }) {
     if (editId) {
       setNewsItems((prev) =>
         prev.map((item) =>
-          item.id === editId ? { ...item, ...payload, content: contentArray } : item
+          item.id === editId
+            ? { ...item, ...payload, category: safeCategory, content: contentArray }
+            : item
         )
       );
     } else {
       setNewsItems((prev) => [
-        { id: Date.now(), ...payload, content: contentArray },
+        { id: Date.now(), ...payload, category: safeCategory, content: contentArray },
         ...prev,
       ]);
     }
@@ -310,7 +317,6 @@ export function SchoolDataProvider({ children }) {
       return data.publicUrl;
     }
 
-    // Fallback pratinjau lokal: ubah ke DataURL
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result));
@@ -320,10 +326,11 @@ export function SchoolDataProvider({ children }) {
   };
 
   const addGalleryItem = async (payload) => {
+    const safeCategory = 'MTs';
     if (supabase) {
       const { error } = await supabase.from('gallery').insert([
         {
-          category: payload.category,
+          category: safeCategory,
           tag: payload.tag || 'Kegiatan',
           date_label: payload.date,
           title: payload.title,
@@ -336,7 +343,10 @@ export function SchoolDataProvider({ children }) {
       return;
     }
 
-    setGalleryItems((prev) => [{ id: `gal-${Date.now()}`, ...payload }, ...prev]);
+    setGalleryItems((prev) => [
+      { id: `gal-${Date.now()}`, ...payload, category: safeCategory },
+      ...prev,
+    ]);
   };
 
   const deleteGalleryItem = async (id) => {
@@ -349,21 +359,21 @@ export function SchoolDataProvider({ children }) {
     setGalleryItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // --- UPDATE UNIT (MI / MTs / MA) ---
-  const saveUnit = async (unitId, updatedUnit) => {
-    const nextUnit = { ...units[unitId], ...updatedUnit, id: unitId };
+  // --- UPDATE PROFIL UNIT MTs ---
+  const saveUnit = async (_unitId, updatedUnit) => {
+    const nextUnit = { ...units.mts, ...updatedUnit, id: 'mts' };
     if (supabase) {
       const { error } = await supabase
         .from('units')
-        .upsert({ id: unitId, data: nextUnit, updated_at: new Date().toISOString() });
+        .upsert({ id: 'mts', data: nextUnit, updated_at: new Date().toISOString() });
       if (error) throw error;
       await fetchPublicData();
       return;
     }
-    setUnits((prev) => ({ ...prev, [unitId]: nextUnit }));
+    setUnits({ mts: nextUnit });
   };
 
-  // --- UPDATE PROFIL YAYASAN & PPDB INFO ---
+  // --- UPDATE PROFIL MADRASAH & PPDB INFO ---
   const saveFoundationInfo = async (updatedFoundation) => {
     const next = { ...foundationInfo, ...updatedFoundation };
     if (supabase) {
@@ -393,7 +403,7 @@ export function SchoolDataProvider({ children }) {
   // --- PPDB REGISTRATIONS ---
   const submitPpdbRegistration = async (form) => {
     const record = {
-      unit_id: form.unitId,
+      unit_id: 'mts',
       student_name: form.studentName,
       origin_school: form.originSchool,
       parent_name: form.parentName,
@@ -453,6 +463,7 @@ export function SchoolDataProvider({ children }) {
       value={{
         foundationInfo,
         units,
+        mtsUnit: units.mts || defaultUnits.mts,
         newsItems,
         galleryItems,
         ppdbInfo,

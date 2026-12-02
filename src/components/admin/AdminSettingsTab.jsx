@@ -3,14 +3,18 @@ import { Save } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 
 export default function AdminSettingsTab({ onNotify }) {
-  const { foundationInfo, ppdbInfo, saveFoundationInfo, savePpdbInfo } = useSchoolData();
+  const { foundationInfo, mtsUnit, ppdbInfo, saveFoundationInfo, savePpdbInfo, saveUnit } =
+    useSchoolData();
 
   const [tagline, setTagline] = useState(foundationInfo.tagline);
   const [address, setAddress] = useState(foundationInfo.address);
   const [phone, setPhone] = useState(foundationInfo.phone);
   const [email, setEmail] = useState(foundationInfo.email);
   const [whatsappCenter, setWhatsappCenter] = useState(foundationInfo.whatsappCenter);
+  const [whatsappPpdb, setWhatsappPpdb] = useState(mtsUnit.whatsappAdmin);
+  const [adminPpdbName, setAdminPpdbName] = useState(mtsUnit.adminName);
   const [operationalHours, setOperationalHours] = useState(foundationInfo.operationalHours);
+  const [mapEmbedUrl, setMapEmbedUrl] = useState(foundationInfo.mapEmbedUrl || '');
   const [vision, setVision] = useState(foundationInfo.vision);
   const [missionsText, setMissionsText] = useState(foundationInfo.missions.join('\n'));
   const [academicYear, setAcademicYear] = useState(ppdbInfo.academicYear);
@@ -33,18 +37,23 @@ export default function AdminSettingsTab({ onNotify }) {
           email,
           whatsappCenter,
           operationalHours,
+          mapEmbedUrl,
           vision,
           missions: missionsText
             .split('\n')
             .map((s) => s.trim())
             .filter(Boolean),
         }),
+        saveUnit('mts', {
+          whatsappAdmin: whatsappPpdb,
+          adminName: adminPpdbName,
+        }),
         savePpdbInfo({
           academicYear,
           waves,
         }),
       ]);
-      onNotify('Profil Yayasan dan jadwal PPDB berhasil disimpan.');
+      onNotify('Kontak, nomor WhatsApp, peta, visi-misi & jadwal PPDB berhasil disimpan.');
     } catch (err) {
       onNotify(err.message || 'Gagal menyimpan pengaturan.', 'error');
     } finally {
@@ -55,10 +64,14 @@ export default function AdminSettingsTab({ onNotify }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="rounded-2xl bg-white border border-amber-200 p-6 space-y-4">
-        <h2 className="text-lg font-extrabold text-slate-900">Profil & Kontak Yayasan</h2>
+        <h2 className="text-lg font-extrabold text-slate-900">
+          Kontak Resmi, Nomor WhatsApp & Lokasi Madrasah
+        </h2>
 
         <div>
-          <label className="block text-xs font-bold text-slate-600 mb-1">Tagline Utama</label>
+          <label className="block text-xs font-bold text-slate-600 mb-1">
+            Tagline Utama Beranda
+          </label>
           <input
             type="text"
             value={tagline}
@@ -77,7 +90,7 @@ export default function AdminSettingsTab({ onNotify }) {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">Telepon Kantor</label>
             <input
@@ -97,17 +110,6 @@ export default function AdminSettingsTab({ onNotify }) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
-              WA Sekretariat (628...)
-            </label>
-            <input
-              type="text"
-              value={whatsappCenter}
-              onChange={(e) => setWhatsappCenter(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
-            />
-          </div>
-          <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">Jam Operasional</label>
             <input
               type="text"
@@ -118,9 +120,59 @@ export default function AdminSettingsTab({ onNotify }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Semua Nomor WhatsApp di Satu Tempat */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-amber-100">
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">Visi Yayasan</label>
+            <label className="block text-xs font-bold text-slate-600 mb-1">
+              WA Tata Usaha / Umum (628...)
+            </label>
+            <input
+              type="text"
+              value={whatsappCenter}
+              onChange={(e) => setWhatsappCenter(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-600 mb-1">
+              WA Admin PPDB MTs (628...)
+            </label>
+            <input
+              type="text"
+              value={whatsappPpdb}
+              onChange={(e) => setWhatsappPpdb(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-slate-600 mb-1">
+              Nama Kontak Admin PPDB
+            </label>
+            <input
+              type="text"
+              value={adminPpdbName}
+              onChange={(e) => setAdminPpdbName(e.target.value)}
+              className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold text-slate-600 mb-1">
+            URL Embed Google Maps (dari menu Share → Embed a map di Google Maps)
+          </label>
+          <input
+            type="url"
+            value={mapEmbedUrl}
+            onChange={(e) => setMapEmbedUrl(e.target.value)}
+            placeholder="https://www.google.com/maps?q=...&output=embed"
+            className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-xs"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-amber-100">
+          <div>
+            <label className="block text-xs font-bold text-slate-600 mb-1">Visi Madrasah</label>
             <textarea
               rows={4}
               value={vision}
@@ -130,7 +182,7 @@ export default function AdminSettingsTab({ onNotify }) {
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">
-              Misi Yayasan (1 baris = 1 poin)
+              Misi Madrasah (1 baris = 1 poin)
             </label>
             <textarea
               rows={4}
@@ -199,7 +251,7 @@ export default function AdminSettingsTab({ onNotify }) {
         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
       >
         <Save className="w-4 h-4" />
-        {saving ? 'Menyimpan...' : 'Simpan Pengaturan Yayasan & PPDB'}
+        {saving ? 'Menyimpan...' : 'Simpan Kontak, Visi & Jadwal PPDB'}
       </button>
     </form>
   );

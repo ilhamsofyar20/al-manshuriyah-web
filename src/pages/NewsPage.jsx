@@ -5,20 +5,16 @@ import NewsModal from '../components/NewsModal';
 
 export default function NewsPage() {
   const { newsItems } = useSchoolData();
-  const [category, setCategory] = useState('Semua');
   const [query, setQuery] = useState('');
   const [activeNews, setActiveNews] = useState(null);
 
-  const categories = ['Semua', 'Yayasan', 'MI', 'MTs', 'MA'];
-
   const filtered = newsItems.filter((item) => {
-    const matchCategory = category === 'Semua' || item.category === category;
     const q = query.trim().toLowerCase();
-    const matchQuery =
+    return (
       !q ||
       item.title.toLowerCase().includes(q) ||
-      item.excerpt.toLowerCase().includes(q);
-    return matchCategory && matchQuery;
+      item.excerpt.toLowerCase().includes(q)
+    );
   });
 
   return (
@@ -29,43 +25,29 @@ export default function NewsPage() {
             Informasi Terkini
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Berita, Prestasi & Pengumuman
+            Berita, Prestasi & Pengumuman MTs
           </h1>
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
-            Ikuti perkembangan kegiatan dari Yayasan Perguruan Al-Manshuriyah maupun masing-masing
-            unit MI, MTs, dan MA.
+            Ikuti perkembangan kegiatan akademik, kesiswaan, dan prestasi terbaru di MTs
+            Al-Manshuriyah.
           </p>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  category === cat
-                    ? 'bg-sky-700 text-white'
-                    : 'bg-white text-slate-600 border border-amber-200 hover:bg-sky-50'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative w-full md:w-72">
+        {/* Search Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm font-bold text-slate-600">
+            Menampilkan {filtered.length} berita & pengumuman
+          </p>
+          <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Cari berita..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl border border-amber-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+              placeholder="Cari berita atau prestasi..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
             />
           </div>
         </div>
@@ -86,7 +68,7 @@ export default function NewsPage() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold">
-                      {item.category}
+                      MTs Al-Manshuriyah
                     </span>
                     <span className="inline-flex items-center gap-1 text-slate-500">
                       <Calendar className="w-3.5 h-3.5" />

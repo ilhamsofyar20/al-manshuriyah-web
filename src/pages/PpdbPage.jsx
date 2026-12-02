@@ -1,5 +1,4 @@
 ﻿import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
   ClipboardCheck,
@@ -13,10 +12,7 @@ import { useSchoolData } from '../context/useSchoolData';
 import { buildPpdbWhatsAppUrl } from '../utils/whatsapp';
 
 export default function PpdbPage() {
-  const { ppdbInfo, units, submitPpdbRegistration } = useSchoolData();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const paramUnit = searchParams.get('unit');
-  const selectedUnit = paramUnit && units[paramUnit] ? paramUnit : 'mi';
+  const { ppdbInfo, mtsUnit, units, submitPpdbRegistration } = useSchoolData();
 
   const [studentName, setStudentName] = useState('');
   const [originSchool, setOriginSchool] = useState('');
@@ -27,19 +23,12 @@ export default function PpdbPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submittedNotice, setSubmittedNotice] = useState(false);
 
-  const handleSelectUnit = (unitId) => {
-    setSearchParams({ unit: unitId }, { replace: true });
-  };
-
-  const activeUnit = units[selectedUnit];
-
   const previewText = [
-    `Assalamu'alaikum Admin PPDB ${activeUnit.name},`,
+    `Assalamu'alaikum Admin PPDB ${mtsUnit.name},`,
     '',
-    'Saya bermaksud mendaftarkan / menanyakan informasi PPDB Tahun Ajaran 2027/2028:',
-    `• Jenjang Pilihan: ${activeUnit.code} (${activeUnit.level})`,
+    `Saya bermaksud mendaftarkan / menanyakan informasi PPDB Tahun Ajaran ${ppdbInfo.academicYear}:`,
     `• Nama Calon Siswa: ${studentName || '[Belum diisi]'}`,
-    `• Asal Sekolah: ${originSchool || '[Belum diisi]'}`,
+    `• Asal Sekolah (SD/MI): ${originSchool || '[Belum diisi]'}`,
     `• Nama Orang Tua/Wali: ${parentName || '[Belum diisi]'}`,
     `• No. HP / WhatsApp: ${parentPhone || '[Belum diisi]'}`,
     notes.trim() ? `• Catatan: ${notes.trim()}` : null,
@@ -48,7 +37,6 @@ export default function PpdbPage() {
     .join('\n');
 
   const whatsappUrl = buildPpdbWhatsAppUrl({
-    unitId: selectedUnit,
     studentName,
     originSchool,
     parentName,
@@ -62,7 +50,6 @@ export default function PpdbPage() {
     setSubmitting(true);
     try {
       await submitPpdbRegistration({
-        unitId: selectedUnit,
         studentName,
         originSchool,
         parentName,
@@ -88,6 +75,8 @@ export default function PpdbPage() {
     }
   };
 
+  const requirements = ppdbInfo.requirements?.mts || [];
+
   return (
     <div className="bg-[#FFFDF7]">
       {/* Header */}
@@ -98,12 +87,12 @@ export default function PpdbPage() {
             PPDB Tahun Ajaran {ppdbInfo.academicYear}
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
-            Penerimaan Peserta Didik Baru
+            Penerimaan Peserta Didik Baru {mtsUnit.name}
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
-            Pendaftaran satu pintu untuk jenjang <strong>MI, MTs, dan MA</strong> Yayasan Perguruan
-            Al-Manshuriyah. Isi formulir ringkas di bawah ini untuk langsung terhubung dengan Admin
-            PPDB jenjang pilihan Anda.
+            Pendaftaran calon siswa baru kelas 7 ({mtsUnit.level}). Isi formulir ringkas di bawah
+            ini agar data langsung tercatat dan terhubung ke WhatsApp{' '}
+            <strong>{mtsUnit.adminName}</strong>.
           </p>
         </div>
       </section>
@@ -137,9 +126,7 @@ export default function PpdbPage() {
                 </p>
                 <p
                   className={`text-xs font-semibold mt-4 pt-4 border-t ${
-                    idx === 0
-                      ? 'border-sky-600 text-amber-200'
-                      : 'border-amber-100 text-sky-700'
+                    idx === 0 ? 'border-sky-600 text-amber-200' : 'border-amber-100 text-sky-700'
                   }`}
                 >
                   {wave.benefit}
@@ -149,52 +136,21 @@ export default function PpdbPage() {
           </div>
         </section>
 
-        {/* Formulir WA & Persyaratan Per Jenjang */}
+        {/* Formulir WA & Persyaratan MTs */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Form PPDB WhatsApp */}
           <div className="lg:col-span-7 rounded-3xl bg-white border border-amber-200 shadow-md p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
               <h2 className="text-2xl font-extrabold text-slate-900">
-                Formulir Pendaftaran Cepat via WhatsApp
+                Formulir Pendaftaran Online
               </h2>
               <p className="text-sm text-slate-600">
-                Data akan langsung diformat rapi dan dikirim ke WhatsApp{' '}
-                <strong>{activeUnit.adminName}</strong>.
+                Data pendaftaran tercatat di sistem madrasah dan langsung dikirim ke WhatsApp{' '}
+                <strong>{mtsUnit.adminName}</strong>.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Pilih Jenjang */}
-              <div>
-                <label className="block text-sm font-bold text-slate-800 mb-2">
-                  1. Pilih Jenjang yang Dituju
-                </label>
-                <div className="grid grid-cols-3 gap-3">
-                  {Object.values(units).map((u) => {
-                    const active = selectedUnit === u.id;
-                    return (
-                      <button
-                        key={u.id}
-                        type="button"
-                        onClick={() => handleSelectUnit(u.id)}
-                        className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
-                          active
-                            ? 'border-sky-600 bg-sky-50/80 shadow-xs'
-                            : 'border-amber-200 bg-[#FFFDF7] hover:border-sky-300'
-                        }`}
-                      >
-                        <span className="block text-base font-extrabold text-slate-900">
-                          {u.code}
-                        </span>
-                        <span className="block text-[11px] text-slate-600 leading-tight mt-0.5">
-                          {u.level}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -218,7 +174,7 @@ export default function PpdbPage() {
                     htmlFor="originSchool"
                     className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5"
                   >
-                    Asal Sekolah *
+                    Asal Sekolah (SD / MI) *
                   </label>
                   <input
                     id="originSchool"
@@ -226,13 +182,7 @@ export default function PpdbPage() {
                     required
                     value={originSchool}
                     onChange={(e) => setOriginSchool(e.target.value)}
-                    placeholder={
-                      selectedUnit === 'mi'
-                        ? 'Contoh: TK Islam Harapan'
-                        : selectedUnit === 'mts'
-                          ? 'Contoh: SDN Sukamaju 01'
-                          : 'Contoh: MTs Al-Manshuriyah'
-                    }
+                    placeholder="Contoh: SDN Sukamaju 01 / MI Al-Hidayah"
                     className="w-full px-4 py-2.5 rounded-xl border border-amber-200 bg-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
                   />
                 </div>
@@ -287,7 +237,7 @@ export default function PpdbPage() {
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Misal: Ingin menanyakan jalur beasiswa tahfidz atau jadwal survei sekolah"
+                  placeholder="Misal: Ingin menanyakan jalur beasiswa tahfidz atau jadwal survei madrasah"
                   className="w-full px-4 py-2.5 rounded-xl border border-amber-200 bg-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
                 />
               </div>
@@ -296,7 +246,7 @@ export default function PpdbPage() {
               <div className="rounded-2xl bg-sky-50/70 border border-sky-200 p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-sky-800">
-                    Pratinjau Pesan ke {activeUnit.adminName}:
+                    Pratinjau Pesan ke {mtsUnit.adminName}:
                   </span>
                   <button
                     type="button"
@@ -314,8 +264,7 @@ export default function PpdbPage() {
 
               {submittedNotice && (
                 <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm text-emerald-900 font-medium">
-                  Data pendaftaran berhasil dicatat dan WhatsApp Admin {activeUnit.code} telah
-                  dibuka.
+                  Data pendaftaran berhasil dicatat dan WhatsApp {mtsUnit.adminName} telah dibuka.
                 </div>
               )}
 
@@ -327,29 +276,29 @@ export default function PpdbPage() {
                 <MessageCircle className="w-5 h-5" />
                 {submitting
                   ? 'Menyimpan & Membuka WhatsApp...'
-                  : `Kirim Pendaftaran ke WhatsApp Admin ${activeUnit.code}`}
+                  : 'Kirim Pendaftaran ke WhatsApp Admin PPDB'}
                 <Send className="w-4 h-4" />
               </button>
             </form>
           </div>
 
-          {/* Syarat & Biaya Jenjang Terpilih */}
+          {/* Syarat & Biaya MTs */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-3xl bg-white border border-amber-200 p-6 sm:p-7 space-y-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <ClipboardCheck className="w-5 h-5 text-sky-700" />
                   <h3 className="text-lg font-extrabold text-slate-900">
-                    Syarat Berkas {activeUnit.code}
+                    Syarat Berkas Pendaftaran
                   </h3>
                 </div>
-                <span className={`text-xs font-bold px-2.5 py-0.5 rounded border ${activeUnit.badgeClass}`}>
-                  {activeUnit.code}
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded border bg-sky-100 text-sky-900 border-sky-200">
+                  MTs
                 </span>
               </div>
 
               <ul className="space-y-3">
-                {ppdbInfo.requirements[selectedUnit].map((req) => (
+                {requirements.map((req) => (
                   <li key={req} className="flex items-start gap-2.5 text-sm text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
                     <span>{req}</span>
@@ -358,17 +307,17 @@ export default function PpdbPage() {
               </ul>
 
               <div className="pt-4 border-t border-amber-100 space-y-2 text-sm">
-                <p className="font-bold text-slate-900">Ringkasan Biaya {activeUnit.code}:</p>
+                <p className="font-bold text-slate-900">Ringkasan Biaya Pendidikan:</p>
                 <div className="flex justify-between text-slate-600">
                   <span>Formulir</span>
-                  <span className="font-bold text-slate-900">{activeUnit.feeSummary.formulir}</span>
+                  <span className="font-bold text-slate-900">{mtsUnit.feeSummary.formulir}</span>
                 </div>
                 <div className="flex justify-between text-slate-600">
                   <span>SPP Bulanan</span>
-                  <span className="font-bold text-slate-900">{activeUnit.feeSummary.spp}</span>
+                  <span className="font-bold text-slate-900">{mtsUnit.feeSummary.spp}</span>
                 </div>
                 <p className="text-xs text-sky-800 bg-sky-50 rounded-xl p-3 mt-2">
-                  {activeUnit.feeSummary.note}
+                  {mtsUnit.feeSummary.note}
                 </p>
               </div>
             </div>

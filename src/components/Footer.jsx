@@ -5,7 +5,8 @@ import { useSchoolData } from '../context/useSchoolData';
 const currentYear = new Date().getFullYear();
 
 export default function Footer() {
-  const { foundationInfo, units } = useSchoolData();
+  const { foundationInfo, mtsUnit, ppdbInfo } = useSchoolData();
+
   return (
     <footer className="bg-gradient-to-b from-sky-900 to-sky-950 text-sky-100 border-t-4 border-sky-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
@@ -15,38 +16,36 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <img
                 src="/logo-almanshuriyah.png"
-                alt="Logo Al-Manshuriyah"
+                alt="Logo MTs Al-Manshuriyah"
                 className="h-14 w-14 object-contain bg-white/95 rounded-2xl p-1.5 shadow-sm"
               />
               <div>
                 <p className="text-xs uppercase tracking-wider text-amber-300 font-semibold">
-                  Yayasan Perguruan
+                  Madrasah Tsanawiyah
                 </p>
                 <p className="text-lg font-extrabold text-white">Al-Manshuriyah</p>
               </div>
             </div>
             <p className="text-sm text-sky-200/90 leading-relaxed">
-              {foundationInfo.tagline}. Mengabdi dalam pendidikan Islam terpadu sejak{' '}
+              {foundationInfo.tagline}. Di bawah naungan {foundationInfo.foundationName} sejak{' '}
               {foundationInfo.foundedYear}.
             </p>
           </div>
 
-          {/* Kolom 2: Unit Pendidikan */}
+          {/* Kolom 2: Program MTs */}
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">
-              Unit Pendidikan
+              Program Unggulan
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {Object.values(units).map((unit) => (
-                <li key={unit.id}>
+              {mtsUnit.programs.map((prog) => (
+                <li key={prog.title}>
                   <Link
-                    to={`/jenjang/${unit.id}`}
+                    to="/program"
                     className="hover:text-amber-300 transition-colors flex items-center gap-2"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                    <span>
-                      {unit.code} — {unit.level}
-                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                    <span>{prog.title}</span>
                   </Link>
                 </li>
               ))}
@@ -61,12 +60,22 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/profil" className="hover:text-amber-300 transition-colors">
-                  Profil & Visi Misi Yayasan
+                  Profil, Visi & Misi Madrasah
+                </Link>
+              </li>
+              <li>
+                <Link to="/profil/guru-staff" className="hover:text-amber-300 transition-colors">
+                  Guru, Wali Kelas & Staff TU
                 </Link>
               </li>
               <li>
                 <Link to="/ppdb" className="hover:text-amber-300 transition-colors">
-                  PPDB Online 2027/2028
+                  PPDB Online {ppdbInfo.academicYear}
+                </Link>
+              </li>
+              <li>
+                <Link to="/prestasi" className="hover:text-amber-300 transition-colors">
+                  Prestasi Sekolah
                 </Link>
               </li>
               <li>
@@ -76,12 +85,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/berita" className="hover:text-amber-300 transition-colors">
-                  Berita & Agenda Madrasah
+                  Berita & Prestasi Siswa
                 </Link>
               </li>
               <li>
                 <Link to="/kontak" className="hover:text-amber-300 transition-colors">
-                  Hubungi Sekretariat
+                  Hubungi Tata Usaha
                 </Link>
               </li>
               <li>
@@ -99,7 +108,7 @@ export default function Footer() {
           {/* Kolom 4: Kontak */}
           <div>
             <h3 className="text-sm font-bold uppercase tracking-wider text-amber-300 mb-4">
-              Sekretariat Yayasan
+              Sekretariat & Tata Usaha
             </h3>
             <ul className="space-y-3 text-sm text-sky-200/90">
               <li className="flex items-start gap-2.5">
@@ -126,7 +135,7 @@ export default function Footer() {
           <p>
             © {currentYear} {foundationInfo.name}. Seluruh hak cipta dilindungi.
           </p>
-          <p>MI · MTs · MA Terakreditasi A</p>
+          <p>{mtsUnit.level} · {mtsUnit.accreditation}</p>
         </div>
       </div>
     </footer>

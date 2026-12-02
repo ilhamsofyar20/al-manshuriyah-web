@@ -5,7 +5,6 @@ import { useSchoolData } from '../../context/useSchoolData';
 export default function AdminGalleryTab({ onNotify }) {
   const { galleryItems, uploadMediaFile, addGalleryItem, deleteGalleryItem } = useSchoolData();
 
-  const [category, setCategory] = useState('MI');
   const [tag, setTag] = useState('Kegiatan');
   const [date, setDate] = useState('Desember 2026');
   const [title, setTitle] = useState('');
@@ -38,7 +37,7 @@ export default function AdminGalleryTab({ onNotify }) {
     setSaving(true);
     try {
       await addGalleryItem({
-        category,
+        category: 'MTs',
         tag,
         date,
         title,
@@ -72,36 +71,19 @@ export default function AdminGalleryTab({ onNotify }) {
         onSubmit={handleSubmit}
         className="lg:col-span-5 rounded-2xl bg-white border border-amber-200 p-6 space-y-4"
       >
-        <h2 className="text-lg font-extrabold text-slate-900">Tambah Foto Galeri</h2>
+        <h2 className="text-lg font-extrabold text-slate-900">Tambah Foto Galeri MTs</h2>
 
         <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">Unit / Kategori</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
-            >
-              {['Yayasan', 'MI', 'MTs', 'MA'].map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">Label Kegiatan</label>
             <input
               type="text"
               value={tag}
               onChange={(e) => setTag(e.target.value)}
-              placeholder="Tahfidz / Sains / Pramuka"
+              placeholder="Sains / Tahfidz / Pramuka"
               className="w-full px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
             />
           </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">Bulan / Tahun</label>
             <input
@@ -112,17 +94,18 @@ export default function AdminGalleryTab({ onNotify }) {
               className="w-full px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
             />
           </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">Judul Foto *</label>
-            <input
-              type="text"
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Contoh: Upacara Hari Santri"
-              className="w-full px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
-            />
-          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-bold text-slate-600 mb-1">Judul Foto *</label>
+          <input
+            type="text"
+            required
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Contoh: Praktikum IPA Kelas 8"
+            className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
+          />
         </div>
 
         <div>
@@ -191,15 +174,13 @@ export default function AdminGalleryTab({ onNotify }) {
               <div className="aspect-video bg-sky-50 relative">
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                 <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-sky-600 text-white text-[11px] font-bold">
-                  {item.category}
+                  {item.tag}
                 </span>
               </div>
               <div className="p-3.5 flex items-start justify-between gap-2">
                 <div>
                   <p className="font-bold text-slate-900 text-sm leading-snug">{item.title}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {item.tag} · {item.date}
-                  </p>
+                  <p className="text-xs text-slate-500 mt-0.5">{item.date}</p>
                 </div>
                 <button
                   type="button"

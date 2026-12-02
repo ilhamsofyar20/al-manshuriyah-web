@@ -11,12 +11,16 @@ import {
   Newspaper,
   RotateCcw,
   Settings,
+  Trophy,
+  UserCheck,
   Users,
 } from 'lucide-react';
 import { useSchoolData } from '../context/useSchoolData';
 import AdminPpdbTab from '../components/admin/AdminPpdbTab';
 import AdminNewsTab from '../components/admin/AdminNewsTab';
 import AdminGalleryTab from '../components/admin/AdminGalleryTab';
+import AdminAchievementsTab from '../components/admin/AdminAchievementsTab';
+import AdminStaffTab from '../components/admin/AdminStaffTab';
 import AdminUnitsTab from '../components/admin/AdminUnitsTab';
 import AdminSettingsTab from '../components/admin/AdminSettingsTab';
 
@@ -24,8 +28,10 @@ const tabs = [
   { id: 'ppdb', label: 'Pendaftar PPDB', icon: Users },
   { id: 'news', label: 'Berita', icon: Newspaper },
   { id: 'gallery', label: 'Galeri Foto', icon: Camera },
-  { id: 'units', label: 'Jenjang MI/MTs/MA', icon: GraduationCap },
-  { id: 'settings', label: 'Profil & Jadwal', icon: Settings },
+  { id: 'achievements', label: 'Prestasi', icon: Trophy },
+  { id: 'staff', label: 'Guru & Staff TU', icon: UserCheck },
+  { id: 'units', label: 'Akademik & Biaya MTs', icon: GraduationCap },
+  { id: 'settings', label: 'Kontak, Visi & PPDB', icon: Settings },
 ];
 
 export default function AdminPage() {
@@ -67,13 +73,13 @@ export default function AdminPage() {
     }
   };
 
-  const handleSeed = async () => {
+  const handleSeed = async (replaceOld = false) => {
     setSeeding(true);
     try {
-      await seedInitialDataToSupabase();
-      notify('Data awal Yayasan, MI, MTs, MA, Berita & Galeri berhasil disinkronkan ke Supabase.');
+      await seedInitialDataToSupabase(replaceOld);
+      notify('Data khusus MTs Al-Manshuriyah berhasil disinkronkan ke Supabase.');
     } catch (err) {
-      notify(err.message || 'Gagal sinkronisasi data awal.', 'error');
+      notify(err.message || 'Gagal sinkronisasi data.', 'error');
     } finally {
       setSeeding(false);
     }
@@ -90,16 +96,16 @@ export default function AdminPage() {
           <div className="text-center space-y-2">
             <img
               src="/logo-almanshuriyah.png"
-              alt="Logo Yayasan"
+              alt="Logo MTs Al-Manshuriyah"
               className="w-16 h-16 mx-auto object-contain"
             />
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">
               <Lock className="w-3.5 h-3.5" />
-              Portal Pengelola Yayasan
+              Portal Pengelola MTs Al-Manshuriyah
             </span>
             <h1 className="text-2xl font-extrabold text-slate-900">Dashboard Admin</h1>
             <p className="text-xs sm:text-sm text-slate-500">
-              Kelola berita, galeri kegiatan, data MI/MTs/MA, dan rekap pendaftar PPDB.
+              Kelola berita, galeri kegiatan, informasi akademik, kontak WA, dan pendaftar PPDB.
             </p>
           </div>
 
@@ -117,7 +123,7 @@ export default function AdminPage() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@almanshuriyah.sch.id"
+                  placeholder="admin@mtsalmanshuriyah.sch.id"
                   className="w-full px-4 py-2.5 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
                 />
               </div>
@@ -148,8 +154,7 @@ export default function AdminPage() {
                   Supabase Belum Dihubungkan (.env)
                 </p>
                 <p>
-                  Untuk mengaktifkan login admin dan database online, salin{' '}
-                  <code>.env.example</code> menjadi <code>.env</code> lalu isi{' '}
+                  Salin <code>.env.example</code> menjadi <code>.env</code> lalu isi{' '}
                   <code>VITE_SUPABASE_URL</code> & <code>VITE_SUPABASE_ANON_KEY</code>.
                 </p>
               </div>
@@ -181,12 +186,12 @@ export default function AdminPage() {
           <div className="flex items-center gap-3">
             <img
               src="/logo-almanshuriyah.png"
-              alt="Logo"
+              alt="Logo MTs Al-Manshuriyah"
               className="w-10 h-10 object-contain bg-white/95 rounded-xl p-1"
             />
             <div>
               <h1 className="text-base sm:text-lg font-extrabold">
-                Dashboard Admin Al-Manshuriyah
+                Dashboard Admin MTs Al-Manshuriyah
               </h1>
               <p className="text-xs text-sky-200">
                 {isSupabaseConfigured
@@ -197,12 +202,24 @@ export default function AdminPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {isSupabaseConfigured && (
+              <button
+                type="button"
+                onClick={() => handleSeed(true)}
+                disabled={seeding}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer disabled:opacity-60"
+                title="Timpa data lama MI/MA dengan data awal khusus MTs"
+              >
+                <CloudUpload className="w-3.5 h-3.5" />
+                {seeding ? 'Menyinkronkan...' : 'Reset ke Konten MTs'}
+              </button>
+            )}
             {!isSupabaseConfigured && (
               <button
                 type="button"
                 onClick={() => {
                   resetLocalPreview();
-                  notify('Data pratinjau dikembalikan ke bawaan.');
+                  notify('Data pratinjau dikembalikan ke bawaan MTs.');
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer"
               >
@@ -249,17 +266,17 @@ export default function AdminPage() {
         {needsInitialSeed && (
           <div className="rounded-2xl bg-sky-50 border border-sky-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-xs sm:text-sm text-sky-900">
-              <strong>Database Supabase Masih Kosong:</strong> Klik tombol di samping untuk
-              mengisi data awal Yayasan, MI, MTs, MA, Berita, dan Galeri secara otomatis.
+              <strong>Database Supabase Belum Terisi Konten MTs:</strong> Klik tombol di samping
+              untuk mengisi data awal MTs Al-Manshuriyah secara otomatis.
             </div>
             <button
               type="button"
-              onClick={handleSeed}
+              onClick={() => handleSeed(false)}
               disabled={seeding}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 cursor-pointer disabled:opacity-60"
             >
               <CloudUpload className="w-4 h-4" />
-              {seeding ? 'Menyinkronkan...' : 'Sinkronkan Data Awal ke Supabase'}
+              {seeding ? 'Menyinkronkan...' : 'Sinkronkan Data MTs ke Supabase'}
             </button>
           </div>
         )}
@@ -291,6 +308,8 @@ export default function AdminPage() {
         {activeTab === 'ppdb' && <AdminPpdbTab onNotify={notify} />}
         {activeTab === 'news' && <AdminNewsTab onNotify={notify} />}
         {activeTab === 'gallery' && <AdminGalleryTab onNotify={notify} />}
+        {activeTab === 'achievements' && <AdminAchievementsTab onNotify={notify} />}
+        {activeTab === 'staff' && <AdminStaffTab onNotify={notify} />}
         {activeTab === 'units' && <AdminUnitsTab onNotify={notify} />}
         {activeTab === 'settings' && <AdminSettingsTab onNotify={notify} />}
       </div>
