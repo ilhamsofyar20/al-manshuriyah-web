@@ -75,9 +75,9 @@ export default function HomePage() {
                 alt={slide.title || 'Banner MTs Al-Manshuriyah'}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div className="space-y-1.5 max-w-2xl">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 px-5 pt-5 pb-10 sm:p-8 lg:p-10 max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1.5 max-w-2xl pr-2 sm:pr-0">
                   {slide.tag && (
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wider">
                       {slide.tag}
@@ -104,17 +104,17 @@ export default function HomePage() {
                 onClick={() =>
                   setBannerIdx((prev) => (prev - 1 + bannerSlides.length) % bannerSlides.length)
                 }
-                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-5 top-1/3 sm:top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
               <button
                 type="button"
                 aria-label="Slide berikutnya"
                 onClick={() => setBannerIdx((prev) => (prev + 1) % bannerSlides.length)}
-                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-5 top-1/3 sm:top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               <div className="absolute bottom-4 right-5 z-20 flex items-center gap-1.5">
@@ -190,7 +190,7 @@ export default function HomePage() {
             {/* Hero Visual Card (Ringkasan MTs Al-Manshuriyah) */}
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl bg-white/95 border border-amber-200/80 shadow-xl p-6 sm:p-7 space-y-5">
-                <div className="flex items-center justify-between border-b border-amber-100 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-100 pb-4">
                   <div className="flex items-center gap-3">
                     <img
                       src="/logo-almanshuriyah.png"
