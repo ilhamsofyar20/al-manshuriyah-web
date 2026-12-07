@@ -236,6 +236,9 @@ export default function Navbar() {
           <NavLink to="/kontak" onClick={() => setMobileOpen(false)} className={mobileLinkClass}>
             Kontak & Lokasi
           </NavLink>
+          <NavLink to="/nilai" onClick={() => setMobileOpen(false)} className={mobileLinkClass}>
+            Portal Nilai
+          </NavLink>
 
           <Link
             to="/SPMB"
