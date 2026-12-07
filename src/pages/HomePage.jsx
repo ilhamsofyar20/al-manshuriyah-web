@@ -29,7 +29,7 @@ const pillarIcons = {
 };
 
 export default function HomePage() {
-  const { foundationInfo, galleryItems, mtsUnit, newsItems, ppdbInfo } = useSchoolData();
+  const { foundationInfo, galleryItems, loading, mtsUnit, newsItems, ppdbInfo } = useSchoolData();
   const [activeNews, setActiveNews] = useState(null);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(null);
   const [bannerIdx, setBannerIdx] = useState(0);
@@ -57,7 +57,10 @@ export default function HomePage() {
   return (
     <div>
       {/* 0. AUTO-SLIDING PHOTO BANNER */}
-      {bannerSlides.length > 0 && (
+      {loading ? (
+        <section className="w-full h-[260px] sm:h-[340px] lg:h-[420px] bg-slate-200 animate-pulse border-b border-amber-200/60" />
+      ) : (
+        bannerSlides.length > 0 && (
         <section
           className="relative w-full h-[260px] sm:h-[340px] lg:h-[420px] overflow-hidden bg-slate-900 border-b border-amber-200/60"
           onMouseEnter={() => setBannerPaused(true)}
@@ -133,6 +136,7 @@ export default function HomePage() {
             </>
           )}
         </section>
+        )
       )}
 
       {/* 1. HERO SECTION */}
