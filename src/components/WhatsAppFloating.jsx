@@ -10,9 +10,9 @@ export default function WhatsAppFloating() {
   const contacts = [
     {
       label: mtsUnit.adminName,
-      sub: 'Info pendaftaran & PPDB siswa baru',
+      sub: 'Info pendaftaran & SPMB siswa baru',
       phone: mtsUnit.whatsappAdmin,
-      badge: 'PPDB',
+      badge: 'SPMB',
       badgeClass: 'bg-amber-100 text-amber-900',
     },
     {
@@ -25,7 +25,7 @@ export default function WhatsAppFloating() {
   ];
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div className="fixed bottom-5 right-5 z-[999] flex flex-col items-end">
       {open && (
         <div className="mb-3 w-80 rounded-2xl bg-white shadow-2xl border border-sky-100 overflow-hidden">
           <div className="bg-sky-700 text-white px-4 py-3 flex items-center justify-between">

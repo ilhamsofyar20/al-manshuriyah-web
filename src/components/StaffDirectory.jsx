@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { GraduationCap, Search, Users } from 'lucide-react';
 import StaffAvatar from './StaffAvatar';
 

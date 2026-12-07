@@ -1,9 +1,10 @@
 ﻿import { useState } from 'react';
-import { Save } from 'lucide-react';
+import { Plus, Save, Trash2, Upload } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
+import StaffAvatar from '../StaffAvatar';
 
 export default function AdminUnitsTab({ onNotify }) {
-  const { mtsUnit, saveUnit } = useSchoolData();
+  const { mtsUnit, saveUnit, uploadMediaFile } = useSchoolData();
 
   const [name, setName] = useState(mtsUnit.name);
   const [accreditation, setAccreditation] = useState(mtsUnit.accreditation);
@@ -13,6 +14,7 @@ export default function AdminUnitsTab({ onNotify }) {
   const [adminName, setAdminName] = useState(mtsUnit.adminName);
   const [headmasterName, setHeadmasterName] = useState(mtsUnit.headmaster.name);
   const [headmasterGreeting, setHeadmasterGreeting] = useState(mtsUnit.headmaster.greeting);
+  const [headmasterPhoto, setHeadmasterPhoto] = useState(mtsUnit.headmaster.photo || '');
   const [formulir, setFormulir] = useState(mtsUnit.feeSummary.formulir);
   const [spp, setSpp] = useState(mtsUnit.feeSummary.spp);
   const [feeNote, setFeeNote] = useState(mtsUnit.feeSummary.note);
@@ -21,7 +23,24 @@ export default function AdminUnitsTab({ onNotify }) {
     (mtsUnit.extracurriculars || []).join('\n')
   );
   const [achievementsText, setAchievementsText] = useState(mtsUnit.achievements.join('\n'));
+  const [schedule, setSchedule] = useState(mtsUnit.schedule || []);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
+  const handleHeadmasterPhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    try {
+      const publicUrl = await uploadMediaFile(file);
+      setHeadmasterPhoto(publicUrl);
+      onNotify('Foto Kepala Madrasah berhasil diunggah. Klik Simpan untuk menerapkan.');
+    } catch (err) {
+      onNotify(err.message || 'Gagal mengunggah foto.', 'error');
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,6 +57,7 @@ export default function AdminUnitsTab({ onNotify }) {
           ...mtsUnit.headmaster,
           name: headmasterName,
           greeting: headmasterGreeting,
+          photo: headmasterPhoto,
         },
         feeSummary: {
           formulir,
@@ -56,6 +76,7 @@ export default function AdminUnitsTab({ onNotify }) {
           .split('\n')
           .map((s) => s.trim())
           .filter(Boolean),
+        schedule: schedule.filter((row) => row.time.trim() || row.activity.trim()),
       });
       onNotify('Data akademik, biaya & profil MTs berhasil disimpan.');
     } catch (err) {
@@ -72,7 +93,7 @@ export default function AdminUnitsTab({ onNotify }) {
           Kelola Akademik, Kepala Madrasah & Biaya MTs
         </h2>
         <p className="text-xs sm:text-sm text-slate-500">
-          Atur detail kurikulum, biaya PPDB, nomor WA Admin PPDB, ekstrakurikuler, dan prestasi
+          Atur detail kurikulum, biaya SPMB, nomor WA Admin SPMB, ekstrakurikuler, dan prestasi
           siswa MTs Al-Manshuriyah.
         </p>
       </div>
@@ -109,7 +130,7 @@ export default function AdminUnitsTab({ onNotify }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">
-              Nomor WhatsApp Admin PPDB (Format 628...)
+              Nomor WhatsApp Admin SPMB (Format 628...)
             </label>
             <input
               type="text"
@@ -120,7 +141,7 @@ export default function AdminUnitsTab({ onNotify }) {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">Nama Admin PPDB</label>
+            <label className="block text-xs font-bold text-slate-600 mb-1">Nama Admin SPMB</label>
             <input
               type="text"
               required
@@ -165,10 +186,44 @@ export default function AdminUnitsTab({ onNotify }) {
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">
+              Foto Kepala Madrasah
+            </label>
+            <div className="flex items-center gap-3 p-2.5 rounded-xl border border-amber-200 bg-[#FFFDF7]">
+              <StaffAvatar
+                name={headmasterName || 'Kepala Madrasah'}
+                photo={headmasterPhoto}
+                sizeClass="w-12 h-12 text-sm shrink-0"
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {uploadingPhoto ? 'Mengunggah...' : headmasterPhoto ? 'Ganti Foto' : 'Upload Foto'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleHeadmasterPhotoUpload}
+                    className="hidden"
+                    disabled={uploadingPhoto}
+                  />
+                </label>
+                {headmasterPhoto && (
+                  <button
+                    type="button"
+                    onClick={() => setHeadmasterPhoto('')}
+                    className="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold cursor-pointer"
+                  >
+                    Hapus Foto
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-xs font-bold text-slate-600 mb-1">
               Sambutan Kepala Madrasah
             </label>
             <textarea
-              rows={2}
+              rows={3}
               value={headmasterGreeting}
               onChange={(e) => setHeadmasterGreeting(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
@@ -241,6 +296,65 @@ export default function AdminUnitsTab({ onNotify }) {
               onChange={(e) => setAchievementsText(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
             />
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-amber-100 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label className="block text-xs font-bold text-slate-600">
+                Jadwal Kegiatan Harian
+              </label>
+              <p className="text-[11px] text-slate-400">
+                Tampil di halaman Program & Kurikulum (/program).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSchedule((prev) => [...prev, { time: '', activity: '' }])}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Tambah Jadwal
+            </button>
+          </div>
+          <div className="space-y-2">
+            {schedule.map((row, idx) => (
+              <div key={idx} className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={row.time}
+                  onChange={(e) =>
+                    setSchedule((prev) =>
+                      prev.map((item, i) => (i === idx ? { ...item, time: e.target.value } : item))
+                    )
+                  }
+                  placeholder="07:00 – 07:30"
+                  className="sm:w-40 px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-xs font-bold"
+                />
+                <input
+                  type="text"
+                  value={row.activity}
+                  onChange={(e) =>
+                    setSchedule((prev) =>
+                      prev.map((item, i) =>
+                        i === idx ? { ...item, activity: e.target.value } : item
+                      )
+                    )
+                  }
+                  placeholder="Nama kegiatan..."
+                  className="flex-1 px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSchedule((prev) => prev.filter((_, i) => i !== idx))}
+                  className="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 cursor-pointer self-start sm:self-center"
+                  title="Hapus baris"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
           </div>
         </div>
 

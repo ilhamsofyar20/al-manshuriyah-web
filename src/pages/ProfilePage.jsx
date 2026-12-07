@@ -31,11 +31,11 @@ export default function ProfilePage() {
       <section className="py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-white border border-amber-200 p-7 md:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-4 text-center space-y-3">
-            {headmasterRecord?.photo ? (
+            {(mtsUnit.headmaster.photo || headmasterRecord?.photo) ? (
               <div className="w-36 h-36 mx-auto">
                 <StaffAvatar
                   name={mtsUnit.headmaster.name}
-                  photo={headmasterRecord.photo}
+                  photo={mtsUnit.headmaster.photo || headmasterRecord?.photo}
                   sizeClass="w-36 h-36 text-3xl"
                 />
               </div>
@@ -129,10 +129,19 @@ export default function ProfilePage() {
             {foundationInfo.sharedFacilities.map((fac) => (
               <div
                 key={fac.name}
-                className="rounded-2xl bg-white border border-amber-200/80 p-5 space-y-2"
+                className="rounded-2xl bg-white border border-amber-200/80 overflow-hidden flex flex-col"
               >
-                <h3 className="font-bold text-slate-900">{fac.name}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{fac.desc}</p>
+                {fac.image && (
+                  <img
+                    src={fac.image}
+                    alt={fac.name}
+                    className="w-full h-40 object-cover border-b border-amber-100"
+                  />
+                )}
+                <div className="p-5 space-y-2">
+                  <h3 className="font-bold text-slate-900">{fac.name}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{fac.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -156,10 +165,10 @@ export default function ProfilePage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/ppdb"
+              to="/SPMB"
               className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm"
             >
-              Daftar PPDB
+              Daftar SPMB
             </Link>
           </div>
         </div>

@@ -36,6 +36,27 @@ export function SchoolDataProvider({ children }) {
   const [ppdbRegistrations, setPpdbRegistrations] = useState(
     initialLocal?.ppdbRegistrations || []
   );
+  const [studentGrades, setStudentGrades] = useState(
+    initialLocal?.studentGrades || [
+      {
+        id: 'siswa-1',
+        username: 'ahmad.fauzi',
+        password: '123456',
+        name: 'Ahmad Fauzi',
+        nis: '202607001',
+        kelas: '7A',
+        semester: 'Ganjil 2026/2027',
+        subjects: [
+          { mapel: 'Al-Qur’an Hadis', nilai: 90 },
+          { mapel: 'Fiqih', nilai: 88 },
+          { mapel: 'Matematika', nilai: 85 },
+          { mapel: 'Bahasa Indonesia', nilai: 89 },
+          { mapel: 'IPA Terpadu', nilai: 87 },
+          { mapel: 'Bahasa Inggris', nilai: 84 },
+        ],
+      },
+    ]
+  );
 
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(isSupabaseConfigured);
@@ -59,12 +80,13 @@ export function SchoolDataProvider({ children }) {
           galleryItems,
           ppdbInfo,
           ppdbRegistrations,
+          studentGrades,
         })
       );
     } catch {
       // Abaikan jika kuota localStorage penuh
     }
-  }, [foundationInfo, units, newsItems, galleryItems, ppdbInfo, ppdbRegistrations]);
+  }, [foundationInfo, units, newsItems, galleryItems, ppdbInfo, ppdbRegistrations, studentGrades]);
 
   const fetchPublicData = useCallback(async () => {
     if (!supabase) return;
@@ -93,17 +115,46 @@ export function SchoolDataProvider({ children }) {
       setHasRemoteData(remoteFlags);
 
       if (remoteFlags.news) {
-        setNewsItems(
-          validNews.map((row) => ({
+        const mappedRemote = validNews.map((row, idx) => {
+          const rawContent = row.content;
+          const paragraphs = Array.isArray(rawContent)
+            ? rawContent
+            : Array.isArray(rawContent?.paragraphs)
+              ? rawContent.paragraphs
+              : [row.excerpt];
+          const fallbackNews =
+            defaultNewsItems.find((d) => d.id === row.id) ||
+            defaultNewsItems[idx % defaultNewsItems.length];
+          const image =
+            (!Array.isArray(rawContent) && rawContent?.image ? rawContent.image : '') ||
+            row.image_url ||
+            fallbackNews?.image ||
+            '';
+          const title = typeof row.title === 'string' ? row.title.replace(/\bPPDB\b/g, 'SPMB') : row.title;
+          const excerpt = typeof row.excerpt === 'string' ? row.excerpt.replace(/\bPPDB\b/g, 'SPMB') : row.excerpt;
+          return {
             id: row.id,
             category: row.category,
             date: row.date_label,
-            title: row.title,
-            excerpt: row.excerpt,
-            content: Array.isArray(row.content) ? row.content : [row.excerpt],
+            title,
+            excerpt,
+            content: paragraphs,
+            image,
             highlight: row.highlight,
-          }))
+          };
+        });
+        let deletedIds = [];
+        try {
+          deletedIds = JSON.parse(localStorage.getItem('mts_deleted_news_ids') || '[]');
+        } catch {
+          deletedIds = [];
+        }
+        const extraDefaults = defaultNewsItems.filter(
+          (d) =>
+            !deletedIds.includes(d.id) &&
+            !mappedRemote.some((r) => r.title === d.title || r.id === d.id)
         );
+        setNewsItems([...extraDefaults, ...mappedRemote]);
       }
 
       if (remoteFlags.gallery) {
@@ -121,18 +172,67 @@ export function SchoolDataProvider({ children }) {
       }
 
       if (remoteFlags.units && unitsRes.data[0]?.data) {
-        setUnits({
-          mts: { ...defaultUnits.mts, ...unitsRes.data[0].data, id: 'mts' },
-        });
+        const unitData = { ...defaultUnits.mts, ...unitsRes.data[0].data, id: 'mts' };
+        if (unitData.headmaster?.name && /Lukmanul\s+Hakim/i.test(unitData.headmaster.name)) {
+          unitData.headmaster = { ...unitData.headmaster, name: 'Opay Sopandi, S.Pd' };
+        }
+        if (unitData.feeSummary?.spp && /400\.000/i.test(unitData.feeSummary.spp)) {
+          unitData.feeSummary = defaultUnits.mts.feeSummary;
+        }
+        if (Array.isArray(unitData.achievementItems)) {
+          const extraAch = (defaultUnits.mts.achievementItems || []).filter(
+            (d) =>
+              !unitData.achievementItems.some((r) => r.id === d.id || r.title === d.title)
+          );
+          unitData.achievementItems = [...extraAch, ...unitData.achievementItems];
+        }
+        setUnits({ mts: unitData });
       }
 
       if (remoteFlags.settings) {
         settingsRes.data.forEach((row) => {
           if (row.key === 'foundation' && row.data) {
-            setFoundationInfo({ ...defaultFoundationInfo, ...row.data });
+            const sanitizedFoundation = { ...defaultFoundationInfo, ...row.data };
+            if (
+              sanitizedFoundation.headmaster?.name &&
+              /Lukmanul\s+Hakim/i.test(sanitizedFoundation.headmaster.name)
+            ) {
+              sanitizedFoundation.headmaster = {
+                ...sanitizedFoundation.headmaster,
+                name: 'Opay Sopandi, S.Pd',
+              };
+            }
+            if (Array.isArray(sanitizedFoundation.leadership)) {
+              sanitizedFoundation.leadership = sanitizedFoundation.leadership.map((item) =>
+                item?.name && /Lukmanul\s+Hakim/i.test(item.name)
+                  ? { ...item, name: 'Opay Sopandi, S.Pd' }
+                  : item
+              );
+            }
+            if (Array.isArray(sanitizedFoundation.sharedFacilities)) {
+              sanitizedFoundation.sharedFacilities = sanitizedFoundation.sharedFacilities.map(
+                (fac, idx) => {
+                  if (fac?.image) return fac;
+                  const fallbackFac =
+                    defaultFoundationInfo.sharedFacilities.find((d) => d.name === fac.name) ||
+                    defaultFoundationInfo.sharedFacilities[idx];
+                  return { ...fac, image: fallbackFac?.image || '' };
+                }
+              );
+            }
+            if (sanitizedFoundation.waAdminName && /awow/i.test(sanitizedFoundation.waAdminName)) {
+              sanitizedFoundation.waAdminName = defaultFoundationInfo.waAdminName;
+            }
+            if (sanitizedFoundation.waAdminRole && /PPDB/i.test(sanitizedFoundation.waAdminRole)) {
+              sanitizedFoundation.waAdminRole = sanitizedFoundation.waAdminRole.replace(/PPDB/gi, 'SPMB');
+            }
+            setFoundationInfo(sanitizedFoundation);
           }
           if (row.key === 'ppdb' && row.data) {
             setPpdbInfo({ ...defaultPpdbInfo, ...row.data });
+          }
+          if (row.key === 'student_grades' && Array.isArray(row.data?.items)) {
+            setStudentGrades(row.data.items);
           }
         });
       }
@@ -224,7 +324,7 @@ export function SchoolDataProvider({ children }) {
           date_label: n.date,
           title: n.title,
           excerpt: n.excerpt,
-          content: n.content,
+          content: n.image ? { paragraphs: n.content, image: n.image } : n.content,
           highlight: Boolean(n.highlight),
         }))
       );
@@ -259,6 +359,8 @@ export function SchoolDataProvider({ children }) {
           .filter(Boolean);
 
     const safeCategory = 'MTs';
+    const finalParagraphs = contentArray.length ? contentArray : [payload.excerpt];
+    const cleanImage = String(payload.image || '').trim();
 
     if (supabase) {
       const row = {
@@ -266,14 +368,26 @@ export function SchoolDataProvider({ children }) {
         date_label: payload.date,
         title: payload.title,
         excerpt: payload.excerpt,
-        content: contentArray.length ? contentArray : [payload.excerpt],
+        content: cleanImage
+          ? { paragraphs: finalParagraphs, image: cleanImage }
+          : finalParagraphs,
         highlight: Boolean(payload.highlight),
       };
-      const query = editId
-        ? supabase.from('news').update(row).eq('id', editId)
-        : supabase.from('news').insert([row]);
-      const { error } = await query;
-      if (error) throw error;
+      if (editId) {
+        const { data, error } = await supabase
+          .from('news')
+          .update(row)
+          .eq('id', editId)
+          .select();
+        if (error) throw error;
+        if (!data || data.length === 0) {
+          const { error: insertErr } = await supabase.from('news').insert([row]);
+          if (insertErr) throw insertErr;
+        }
+      } else {
+        const { error } = await supabase.from('news').insert([row]);
+        if (error) throw error;
+      }
       await fetchPublicData();
       return;
     }
@@ -282,19 +396,39 @@ export function SchoolDataProvider({ children }) {
       setNewsItems((prev) =>
         prev.map((item) =>
           item.id === editId
-            ? { ...item, ...payload, category: safeCategory, content: contentArray }
+            ? {
+                ...item,
+                ...payload,
+                category: safeCategory,
+                content: finalParagraphs,
+                image: cleanImage,
+              }
             : item
         )
       );
     } else {
       setNewsItems((prev) => [
-        { id: Date.now(), ...payload, category: safeCategory, content: contentArray },
+        {
+          id: Date.now(),
+          ...payload,
+          category: safeCategory,
+          content: finalParagraphs,
+          image: cleanImage,
+        },
         ...prev,
       ]);
     }
   };
 
   const deleteNewsItem = async (id) => {
+    try {
+      const deletedIds = JSON.parse(localStorage.getItem('mts_deleted_news_ids') || '[]');
+      if (!deletedIds.includes(id)) {
+        localStorage.setItem('mts_deleted_news_ids', JSON.stringify([...deletedIds, id]));
+      }
+    } catch {
+      // Abaikan jika localStorage tidak tersedia
+    }
     if (supabase) {
       const { error } = await supabase.from('news').delete().eq('id', id);
       if (error) throw error;
@@ -448,6 +582,16 @@ export function SchoolDataProvider({ children }) {
     setPpdbRegistrations((prev) => prev.filter((row) => row.id !== id));
   };
 
+  const saveStudentGrades = async (items) => {
+    setStudentGrades(items);
+    if (supabase) {
+      const { error } = await supabase
+        .from('site_settings')
+        .upsert({ key: 'student_grades', data: { items } }, { onConflict: 'key' });
+      if (error) throw error;
+    }
+  };
+
   const resetLocalPreview = () => {
     localStorage.removeItem(LOCAL_STORAGE_KEY);
     setFoundationInfo(defaultFoundationInfo);
@@ -468,6 +612,8 @@ export function SchoolDataProvider({ children }) {
         galleryItems,
         ppdbInfo,
         ppdbRegistrations,
+        studentGrades,
+        saveStudentGrades,
         loading,
         isSupabaseConfigured,
         session,

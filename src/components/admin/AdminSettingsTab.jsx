@@ -1,25 +1,53 @@
 ﻿import { useState } from 'react';
-import { Save } from 'lucide-react';
+import { Image as ImageIcon, Plus, Save, Trash2, Upload } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 
 export default function AdminSettingsTab({ onNotify }) {
-  const { foundationInfo, mtsUnit, ppdbInfo, saveFoundationInfo, savePpdbInfo, saveUnit } =
-    useSchoolData();
+  const {
+    foundationInfo,
+    mtsUnit,
+    ppdbInfo,
+    saveFoundationInfo,
+    savePpdbInfo,
+    saveUnit,
+    uploadMediaFile,
+  } = useSchoolData();
 
   const [tagline, setTagline] = useState(foundationInfo.tagline);
   const [address, setAddress] = useState(foundationInfo.address);
   const [phone, setPhone] = useState(foundationInfo.phone);
   const [email, setEmail] = useState(foundationInfo.email);
   const [whatsappCenter, setWhatsappCenter] = useState(foundationInfo.whatsappCenter);
-  const [whatsappPpdb, setWhatsappPpdb] = useState(mtsUnit.whatsappAdmin);
-  const [adminPpdbName, setAdminPpdbName] = useState(mtsUnit.adminName);
+  const [whatsappSPMB, setWhatsappSPMB] = useState(mtsUnit.whatsappAdmin);
+  const [adminSPMBName, setAdminSPMBName] = useState(mtsUnit.adminName);
   const [operationalHours, setOperationalHours] = useState(foundationInfo.operationalHours);
   const [mapEmbedUrl, setMapEmbedUrl] = useState(foundationInfo.mapEmbedUrl || '');
   const [vision, setVision] = useState(foundationInfo.vision);
   const [missionsText, setMissionsText] = useState(foundationInfo.missions.join('\n'));
   const [academicYear, setAcademicYear] = useState(ppdbInfo.academicYear);
   const [waves, setWaves] = useState(ppdbInfo.waves);
+  const [facilities, setFacilities] = useState(foundationInfo.sharedFacilities || []);
+  const [uploadingFacIdx, setUploadingFacIdx] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  const handleFacilityChange = (idx, field, value) => {
+    setFacilities((prev) => prev.map((f, i) => (i === idx ? { ...f, [field]: value } : f)));
+  };
+
+  const handleFacilityPhotoUpload = async (idx, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingFacIdx(idx);
+    try {
+      const publicUrl = await uploadMediaFile(file);
+      handleFacilityChange(idx, 'image', publicUrl);
+      onNotify('Foto fasilitas berhasil diunggah. Klik Simpan untuk menerapkan.');
+    } catch (err) {
+      onNotify(err.message || 'Gagal mengunggah foto fasilitas.', 'error');
+    } finally {
+      setUploadingFacIdx(null);
+    }
+  };
 
   const handleWaveChange = (idx, field, value) => {
     setWaves((prev) => prev.map((w, i) => (i === idx ? { ...w, [field]: value } : w)));
@@ -43,17 +71,18 @@ export default function AdminSettingsTab({ onNotify }) {
             .split('\n')
             .map((s) => s.trim())
             .filter(Boolean),
+          sharedFacilities: facilities,
         }),
         saveUnit('mts', {
-          whatsappAdmin: whatsappPpdb,
-          adminName: adminPpdbName,
+          whatsappAdmin: whatsappSPMB,
+          adminName: adminSPMBName,
         }),
         savePpdbInfo({
           academicYear,
           waves,
         }),
       ]);
-      onNotify('Kontak, nomor WhatsApp, peta, visi-misi & jadwal PPDB berhasil disimpan.');
+      onNotify('Kontak, nomor WhatsApp, peta, visi-misi & jadwal SPMB berhasil disimpan.');
     } catch (err) {
       onNotify(err.message || 'Gagal menyimpan pengaturan.', 'error');
     } finally {
@@ -135,23 +164,23 @@ export default function AdminSettingsTab({ onNotify }) {
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">
-              WA Admin PPDB MTs (628...)
+              WA Admin SPMB MTs (628...)
             </label>
             <input
               type="text"
-              value={whatsappPpdb}
-              onChange={(e) => setWhatsappPpdb(e.target.value)}
+              value={whatsappSPMB}
+              onChange={(e) => setWhatsappSPMB(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
             />
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">
-              Nama Kontak Admin PPDB
+              Nama Kontak Admin SPMB
             </label>
             <input
               type="text"
-              value={adminPpdbName}
-              onChange={(e) => setAdminPpdbName(e.target.value)}
+              value={adminSPMBName}
+              onChange={(e) => setAdminSPMBName(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
             />
           </div>
@@ -194,10 +223,10 @@ export default function AdminSettingsTab({ onNotify }) {
         </div>
       </div>
 
-      {/* Jadwal Gelombang PPDB */}
+      {/* Jadwal Gelombang SPMB */}
       <div className="rounded-2xl bg-white border border-amber-200 p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-lg font-extrabold text-slate-900">Pengaturan Gelombang PPDB</h2>
+          <h2 className="text-lg font-extrabold text-slate-900">Pengaturan Gelombang SPMB</h2>
           <div className="flex items-center gap-2">
             <label className="text-xs font-bold text-slate-600">Tahun Ajaran:</label>
             <input
@@ -245,13 +274,104 @@ export default function AdminSettingsTab({ onNotify }) {
         </div>
       </div>
 
+      {/* Fasilitas Madrasah */}
+      <div className="rounded-2xl bg-white border border-amber-200 p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-extrabold text-slate-900">Fasilitas Madrasah</h3>
+            <p className="text-xs text-slate-500">
+              Atur nama, deskripsi, dan foto fasilitas yang tampil di halaman Profil Madrasah.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setFacilities((prev) => [...prev, { name: 'Fasilitas Baru', desc: '', image: '' }])
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Tambah Fasilitas
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {facilities.map((fac, idx) => (
+            <div
+              key={idx}
+              className="p-4 rounded-xl bg-[#FFFDF7] border border-amber-200 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <input
+                  type="text"
+                  value={fac.name}
+                  onChange={(e) => handleFacilityChange(idx, 'name', e.target.value)}
+                  placeholder="Nama Fasilitas"
+                  className="flex-1 px-3 py-1.5 rounded-lg border border-amber-200 bg-white text-sm font-bold"
+                />
+                <button
+                  type="button"
+                  onClick={() => setFacilities((prev) => prev.filter((_, i) => i !== idx))}
+                  className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 cursor-pointer"
+                  title="Hapus fasilitas"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+              <textarea
+                rows={2}
+                value={fac.desc}
+                onChange={(e) => handleFacilityChange(idx, 'desc', e.target.value)}
+                placeholder="Deskripsi singkat fasilitas..."
+                className="w-full px-3 py-1.5 rounded-lg border border-amber-200 bg-white text-xs"
+              />
+              <div className="flex items-center gap-3">
+                {fac.image ? (
+                  <img
+                    src={fac.image}
+                    alt={fac.name}
+                    className="w-16 h-12 rounded-lg object-cover border border-amber-200 shrink-0"
+                  />
+                ) : (
+                  <div className="w-16 h-12 rounded-lg bg-amber-50 border border-dashed border-amber-300 flex items-center justify-center text-amber-500 shrink-0">
+                    <ImageIcon className="w-4 h-4" />
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-1.5">
+                  <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                    <Upload className="w-3 h-3" />
+                    {uploadingFacIdx === idx ? 'Mengunggah...' : fac.image ? 'Ganti Foto' : 'Upload Foto'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handleFacilityPhotoUpload(idx, e)}
+                      className="hidden"
+                      disabled={uploadingFacIdx === idx}
+                    />
+                  </label>
+                  {fac.image && (
+                    <button
+                      type="button"
+                      onClick={() => handleFacilityChange(idx, 'image', '')}
+                      className="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold cursor-pointer"
+                    >
+                      Hapus
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <button
         type="submit"
         disabled={saving}
         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
       >
         <Save className="w-4 h-4" />
-        {saving ? 'Menyimpan...' : 'Simpan Kontak, Visi & Jadwal PPDB'}
+        {saving ? 'Menyimpan...' : 'Simpan Kontak, Visi & Jadwal SPMB'}
       </button>
     </form>
   );

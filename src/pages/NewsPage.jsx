@@ -63,24 +63,36 @@ export default function NewsPage() {
               <article
                 key={item.id}
                 onClick={() => setActiveNews(item)}
-                className="flex flex-col justify-between rounded-3xl bg-white border border-amber-200/80 p-6 hover:shadow-lg hover:border-sky-300 transition-all cursor-pointer group"
+                className="flex flex-col justify-between rounded-3xl bg-white border border-amber-200/80 overflow-hidden hover:shadow-lg hover:border-sky-300 transition-all cursor-pointer group"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold">
-                      MTs Al-Manshuriyah
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-slate-500">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {item.date}
-                    </span>
+                <div>
+                  {item.image && (
+                    <div className="aspect-16/10 bg-sky-50 overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6 space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-bold">
+                        MTs Al-Manshuriyah
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-slate-500">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {item.date}
+                      </span>
+                    </div>
+                    <h2 className="text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm text-slate-600 leading-relaxed">{item.excerpt}</p>
                   </div>
-                  <h2 className="text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.excerpt}</p>
                 </div>
-                <div className="pt-4 mt-5 border-t border-amber-100 text-xs font-bold text-amber-700">
+                <div className="px-6 pb-6 pt-4 border-t border-amber-100 text-xs font-bold text-amber-700">
                   Baca artikel lengkap →
                 </div>
               </article>

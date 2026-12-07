@@ -9,10 +9,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useSchoolData } from '../context/useSchoolData';
-import { buildPpdbWhatsAppUrl } from '../utils/whatsapp';
+import { buildSPMBWhatsAppUrl } from '../utils/whatsapp';
 
-export default function PpdbPage() {
-  const { ppdbInfo, mtsUnit, units, submitPpdbRegistration } = useSchoolData();
+export default function SPMBPage() {
+  const { ppdbInfo, mtsUnit, units, submitSPMBRegistration } = useSchoolData();
 
   const [studentName, setStudentName] = useState('');
   const [originSchool, setOriginSchool] = useState('');
@@ -24,9 +24,9 @@ export default function PpdbPage() {
   const [submittedNotice, setSubmittedNotice] = useState(false);
 
   const previewText = [
-    `Assalamu'alaikum Admin PPDB ${mtsUnit.name},`,
+    `Assalamu'alaikum Admin SPMB ${mtsUnit.name},`,
     '',
-    `Saya bermaksud mendaftarkan / menanyakan informasi PPDB Tahun Ajaran ${ppdbInfo.academicYear}:`,
+    `Saya bermaksud mendaftarkan / menanyakan informasi SPMB Tahun Ajaran ${ppdbInfo.academicYear}:`,
     `• Nama Calon Siswa: ${studentName || '[Belum diisi]'}`,
     `• Asal Sekolah (SD/MI): ${originSchool || '[Belum diisi]'}`,
     `• Nama Orang Tua/Wali: ${parentName || '[Belum diisi]'}`,
@@ -36,7 +36,7 @@ export default function PpdbPage() {
     .filter(Boolean)
     .join('\n');
 
-  const whatsappUrl = buildPpdbWhatsAppUrl({
+  const whatsappUrl = buildSPMBWhatsAppUrl({
     studentName,
     originSchool,
     parentName,
@@ -49,7 +49,7 @@ export default function PpdbPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await submitPpdbRegistration({
+      await submitSPMBRegistration({
         studentName,
         originSchool,
         parentName,
@@ -84,10 +84,10 @@ export default function PpdbPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" />
-            PPDB Tahun Ajaran {ppdbInfo.academicYear}
+            SPMB Tahun Ajaran {ppdbInfo.academicYear}
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
-            Penerimaan Peserta Didik Baru {mtsUnit.name}
+            Sistem Penerimaan Murid Baru {mtsUnit.name}
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
             Pendaftaran calon siswa baru kelas 7 ({mtsUnit.level}). Isi formulir ringkas di bawah
@@ -138,7 +138,7 @@ export default function PpdbPage() {
 
         {/* Formulir WA & Persyaratan MTs */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Form PPDB WhatsApp */}
+          {/* Form SPMB WhatsApp */}
           <div className="lg:col-span-7 rounded-3xl bg-white border border-amber-200 shadow-md p-6 sm:p-8 space-y-6">
             <div className="space-y-1">
               <h2 className="text-2xl font-extrabold text-slate-900">
@@ -276,7 +276,7 @@ export default function PpdbPage() {
                 <MessageCircle className="w-5 h-5" />
                 {submitting
                   ? 'Menyimpan & Membuka WhatsApp...'
-                  : 'Kirim Pendaftaran ke WhatsApp Admin PPDB'}
+                  : 'Kirim Pendaftaran ke WhatsApp Admin SPMB'}
                 <Send className="w-4 h-4" />
               </button>
             </form>

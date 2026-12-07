@@ -25,23 +25,28 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-[#FFFDF7]/95 backdrop-blur-md">
-      {/* Top Info Bar */}
-      <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-blue-700 text-sky-50 text-xs py-1.5 px-4">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span className="font-medium">
-            Portal Resmi {foundationInfo.name} · Terakreditasi A
-          </span>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline text-sky-200">
-              {foundationInfo.operationalHours}
-            </span>
-            <Link
-              to="/ppdb"
-              className="inline-flex items-center gap-1 font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2"
-            >
-              PPDB {ppdbInfo.academicYear} Dibuka →
-            </Link>
-          </div>
+      {/* Running Text Bar */}
+      <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-blue-700 text-sky-50 text-xs py-1.5 overflow-hidden">
+        <div className="animate-marquee">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 pr-8 font-medium">
+              <span>
+                ✦ Selamat Datang di Portal Resmi {foundationInfo.name} · Terakreditasi A
+              </span>
+              <span>
+                ✦ Program Unggulan: Tahfidz Al-Qur&apos;an, Kurikulum Merdeka &amp; Kemenag, Sains &amp; Bahasa
+              </span>
+              <span>
+                ✦ Kegiatan Siswa: Pramuka, Futsal, Paskibra, Seni Hadroh &amp; Kaligrafi
+              </span>
+              <Link
+                to="/SPMB"
+                className="font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2"
+              >
+                ✦ SPMB {ppdbInfo.academicYear} Dibuka · Daftar Sekarang →
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -76,13 +81,11 @@ export default function Navbar() {
             </NavLink>
 
             {/* Dropdown Sub-menu Profil Madrasah */}
-            <div
-              className="relative"
-              onMouseEnter={() => setProfileMenuOpen(true)}
-              onMouseLeave={() => setProfileMenuOpen(false)}
-            >
+            <div className="relative">
               <button
                 type="button"
+                aria-expanded={profileMenuOpen}
+                aria-haspopup="menu"
                 onClick={() => setProfileMenuOpen((v) => !v)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                   isProfileActive
@@ -152,15 +155,18 @@ export default function Navbar() {
             <NavLink to="/kontak" className={navLinkClass}>
               Kontak
             </NavLink>
+            <NavLink to="/nilai" className={navLinkClass}>
+              Portal Nilai
+            </NavLink>
           </nav>
 
           {/* CTA + Mobile Button */}
           <div className="flex items-center gap-2.5">
             <Link
-              to="/ppdb"
+              to="/SPMB"
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm shadow-amber-500/25 transition-all hover:-translate-y-0.5"
             >
-              PPDB Online
+              SPMB Online
             </Link>
 
             <button
@@ -232,11 +238,11 @@ export default function Navbar() {
           </NavLink>
 
           <Link
-            to="/ppdb"
+            to="/SPMB"
             onClick={() => setMobileOpen(false)}
             className="block w-full text-center px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm"
           >
-            Daftar PPDB {ppdbInfo.academicYear}
+            Daftar SPMB {ppdbInfo.academicYear}
           </Link>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Calendar, Maximize2, Search, Trophy, User } from 'lucide-react';
 import { useSchoolData } from '../context/useSchoolData';
@@ -204,7 +204,7 @@ export default function AchievementsPage() {
           </div>
         )}
 
-        {/* CTA PPDB Jalur Prestasi */}
+        {/* CTA SPMB Jalur Prestasi */}
         <div className="rounded-3xl bg-gradient-to-r from-sky-700 via-sky-600 to-blue-700 text-white p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5">
             <h3 className="text-xl sm:text-2xl font-extrabold">
@@ -215,10 +215,10 @@ export default function AchievementsPage() {
             </p>
           </div>
           <Link
-            to="/ppdb"
+            to="/SPMB"
             className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shrink-0 shadow-md"
           >
-            Daftar Jalur Prestasi PPDB →
+            Daftar Jalur Prestasi SPMB →
           </Link>
         </div>
       </div>

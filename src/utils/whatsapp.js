@@ -1,4 +1,4 @@
-import { foundationInfo as defaultFoundation, units as defaultUnits } from '../data/schoolData';
+﻿import { foundationInfo as defaultFoundation, units as defaultUnits } from '../data/schoolData';
 
 /**
  * Membangun tautan WhatsApp (wa.me) dengan pesan terformat otomatis.
@@ -10,9 +10,9 @@ export function buildWhatsAppUrl(phoneNumber, message) {
 }
 
 /**
- * Menghasilkan pesan PPDB terstruktur untuk MTs Al-Manshuriyah.
+ * Menghasilkan pesan SPMB terstruktur untuk MTs Al-Manshuriyah.
  */
-export function buildPpdbWhatsAppUrl({
+export function buildSPMBWhatsAppUrl({
   studentName,
   originSchool,
   parentName,
@@ -22,9 +22,9 @@ export function buildPpdbWhatsAppUrl({
 }) {
   const unit = unitsMap?.mts || defaultUnits.mts;
   const lines = [
-    `Assalamu'alaikum Admin PPDB *${unit.name}*,`,
+    `Assalamu'alaikum Admin SPMB *${unit.name}*,`,
     '',
-    'Saya bermaksud mendaftarkan / menanyakan informasi PPDB Tahun Ajaran 2027/2028 dengan data berikut:',
+    'Saya bermaksud mendaftarkan / menanyakan informasi SPMB Tahun Ajaran 2027/2028 dengan data berikut:',
     `• *Nama Calon Siswa:* ${studentName || '-'}`,
     `• *Asal Sekolah (SD/MI):* ${originSchool || '-'}`,
     `• *Nama Orang Tua/Wali:* ${parentName || '-'}`,

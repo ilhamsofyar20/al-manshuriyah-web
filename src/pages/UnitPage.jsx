@@ -47,10 +47,10 @@ export default function UnitPage() {
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
-                to="/ppdb"
+                to="/SPMB"
                 className="px-5 py-3 rounded-xl bg-white text-sky-900 hover:bg-amber-50 font-extrabold text-sm shadow-md"
               >
-                Daftar PPDB Sekarang
+                Daftar SPMB Sekarang
               </Link>
               <a
                 href={buildWhatsAppUrl(
@@ -103,10 +103,10 @@ export default function UnitPage() {
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">{mtsUnit.feeSummary.note}</p>
             <Link
-              to="/ppdb"
+              to="/SPMB"
               className="block w-full text-center py-2.5 rounded-xl font-bold text-sm bg-sky-600 hover:bg-sky-700 text-white"
             >
-              Ajukan Pendaftaran PPDB
+              Ajukan Pendaftaran SPMB
             </Link>
           </div>
         </div>

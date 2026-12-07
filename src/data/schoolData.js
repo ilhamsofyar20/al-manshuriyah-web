@@ -1,8 +1,8 @@
-/**
+﻿/**
  * PUSAT DATA MTs AL-MANSHURIYAH
  * -----------------------------
  * Berisi data bawaan (default) untuk profil madrasah, program akademik,
- * berita, galeri, jadwal PPDB, serta kontak WhatsApp resmi.
+ * berita, galeri, jadwal SPMB, serta kontak WhatsApp resmi.
  * Saat Supabase terhubung, perubahan dari Dashboard Admin (/admin) akan
  * menimpa data bawaan ini secara otomatis.
  */
@@ -33,7 +33,7 @@ export const foundationInfo = {
     { label: 'Akreditasi', value: 'A', desc: 'BAN-S/M Unggul' },
   ],
   chairman: {
-    name: 'H. Lukmanul Hakim, M.Pd',
+    name: 'Opay Sopandi, S.Pd',
     role: 'Kepala MTs Al-Manshuriyah',
     quote:
       'Masa remaja adalah waktu terbaik menanamkan kemandirian, kecintaan pada Al-Qur’an, dan semangat berprestasi dalam lingkungan yang hangat.',
@@ -74,7 +74,7 @@ export const foundationInfo = {
     },
   ],
   boardMembers: [
-    { name: 'H. Lukmanul Hakim, M.Pd', position: 'Kepala MTs Al-Manshuriyah' },
+    { name: 'Opay Sopandi, S.Pd', position: 'Kepala MTs Al-Manshuriyah' },
     { name: 'Ust. Zainal Abidin, Lc.', position: 'Wakil Kepala Bidang Kesiswaan' },
     { name: 'Ratna Sari, M.Si.', position: 'Wakil Kepala Bidang Kurikulum' },
     { name: 'Hj. Siti Fatimah, M.Ag.', position: 'Kepala Tata Usaha & Administrasi' },
@@ -83,26 +83,32 @@ export const foundationInfo = {
     {
       name: 'Masjid Jami’ Al-Manshuriyah',
       desc: 'Pusat ibadah berjamaah, shalat Dhuha & Dzuhur, kultum siswa, dan kegiatan tahfidz.',
+      image: '/images/gallery/yayasan-kampus.jpg',
     },
     {
       name: 'Laboratorium IPA Terpadu',
       desc: 'Sarana praktikum Biologi dan Fisika lengkap dengan mikroskop dan alat peraga sains.',
+      image: '/images/gallery/mts-sains.jpg',
     },
     {
       name: 'Laboratorium Komputer & Multimedia',
       desc: 'Fasilitas praktik Informatika, literasi digital, dan pelaksanaan Asesmen Berbasis Komputer.',
+      image: '/images/gallery/ma-multimedia.jpg',
     },
     {
       name: 'Perpustakaan & Pojok Literasi',
       desc: 'Koleksi buku pelajaran, referensi olimpiade, kitab keislaman, dan area baca nyaman.',
+      image: '/images/gallery/ma-prestasi.jpg',
     },
     {
       name: 'Lapangan Olahraga & Upacara',
       desc: 'Area futsal, basket, pencak silat, upacara bendera, serta kegiatan Pramuka Penggalang.',
+      image: '/images/gallery/mi-pramuka.jpg',
     },
     {
       name: 'Kantin Sehat & Ruang UKS',
       desc: 'Kantin higienis terawasi serta ruang Unit Kesehatan Sekolah dan layanan konseling.',
+      image: '/images/gallery/yayasan-kampus.jpg',
     },
   ],
 };
@@ -123,9 +129,9 @@ export const units = {
     gradientClass: 'from-sky-600 via-blue-600 to-cyan-600',
     buttonClass: 'bg-sky-600 hover:bg-sky-700 text-white',
     whatsappAdmin: '6281234567892',
-    adminName: 'Pak Hendra (Admin PPDB MTs)',
+    adminName: 'Pak Hendra (Admin SPMB MTs)',
     headmaster: {
-      name: 'H. Lukmanul Hakim, M.Pd',
+      name: 'Opay Sopandi, S.Pd',
       title: 'Kepala MTs Al-Manshuriyah',
       greeting:
         'Fase remaja adalah masa emas menanamkan kemandirian dan tanggung jawab. MTs Al-Manshuriyah memadukan pendalaman ilmu keislaman, prestasi akademik sains, dan aktivitas organisasi agar siswa tumbuh tangguh di era digital.',
@@ -173,12 +179,51 @@ export const units = {
       { time: '13.00 – 14.30', activity: 'KBM Sesi 3 / Pembinaan Ekstrakurikuler' },
     ],
     achievements: [
+      'Juara 3 PORSENI Madrasah MTs Tingkat Provinsi Jawa Barat 2026 di Tasikmalaya',
+      'Grand Final Olimpiade Bahasa Inggris Tingkat Provinsi Jawa Barat (Keysha Bagja Munggaran, Kelas VIIF) 2026',
+      'Juara 2 Badminton Putri HAB Kemenag Ke-81 Wilayah 2 Kecamatan Pagelaran 2026',
       'Medali Perak Kompetisi Sains Madrasah (KSM) IPA Terintegrasi Tingkat Provinsi 2025',
       'Juara 1 Lomba Pidato Bahasa Arab Tingkat Jabodetabek 2025',
       'Juara 2 Turnamen Futsal Pelajar SMP/MTs Se-Kabupaten 2026',
       'Juara Umum Lomba Pramuka Penggalang Tingkat Kwartir Ranting 2026',
     ],
     achievementItems: [
+      {
+        id: 'ach-alman-porseni-2026',
+        year: '2026',
+        rank: 'Juara 3',
+        title: 'PORSENI Madrasah MTs Tingkat Provinsi Jawa Barat 2026',
+        level: 'Provinsi Jawa Barat',
+        category: 'Olahraga',
+        winner: 'Tim Voli Putri MTs Al-Manshuriyah Pagelaran (Kontingen Kab. Cianjur)',
+        description:
+          'Meraih Juara 3 pada ajang PORSENI Madrasah MTs Tingkat Provinsi Jawa Barat tahun 2026 di Tasikmalaya mewakili Kabupaten Cianjur.',
+        image: '/images/gallery/porseni-2026.jpg',
+      },
+      {
+        id: 'ach-alman-1',
+        year: '2026',
+        rank: 'Grand Finalis Provinsi',
+        title: 'Olimpiade Bahasa Inggris — Olimpiade Obor Langit Tingkat Provinsi Jawa Barat',
+        level: 'Provinsi Jawa Barat',
+        category: 'Akademik',
+        winner: 'Keysha Bagja Munggaran (Kelas VIIF)',
+        description:
+          'Berhasil lolos ke babak Grand Final Tingkat Provinsi Jawa Barat pada ajang Olimpiade Obor Langit mata pelajaran Bahasa Inggris.',
+        image: '/images/gallery/keysha-olimpiade.jpg',
+      },
+      {
+        id: 'ach-alman-2',
+        year: '2026',
+        rank: 'Juara 2',
+        title: 'Badminton Putri Hari Amal Bakti (HAB) Kemenag Ke-81',
+        level: 'Kecamatan Pagelaran',
+        category: 'Olahraga',
+        winner: 'Tim Badminton Putri MTs Al-Manshuriyah',
+        description:
+          'Meraih Juara 2 cabang Badminton Putri pada peringatan Hari Amal Bakti (HAB) Kemenag Ke-81 Wilayah 2 Kecamatan Pagelaran (23–24 November 2026).',
+        image: '/images/gallery/ma-prestasi.jpg',
+      },
       {
         id: 'ach-1',
         year: '2026',
@@ -231,7 +276,7 @@ export const units = {
     teachers: [
       {
         id: 'st-1',
-        name: 'H. Lukmanul Hakim, M.Pd',
+        name: 'Opay Sopandi, S.Pd',
         category: 'Pimpinan',
         role: 'Kepala MTs Al-Manshuriyah',
         homeroomClass: '',
@@ -297,7 +342,7 @@ export const units = {
         id: 'st-9',
         name: 'Hendra Wijaya, S.E.',
         category: 'Staff TU',
-        role: 'Kepala Tata Usaha & Admin PPDB',
+        role: 'Kepala Tata Usaha & Admin SPMB',
         homeroomClass: '',
         photo: '',
       },
@@ -319,27 +364,129 @@ export const units = {
       },
     ],
     feeSummary: {
-      formulir: 'Rp 200.000',
-      spp: 'Rp 400.000 / bulan',
-      note: 'Tersedia jalur beasiswa prestasi akademik, non-akademik, tahfidz, serta keringanan yatim/dhuafa.',
+      formulir: 'Rp 200.000 (Biaya Masuk)',
+      spp: 'Gratis (Rp 0 / bulan)',
+      note: 'Hanya dikenakan biaya masuk sebesar Rp 200.000 sekali di awal. Setelah itu tidak ada biaya SPP atau pungutan lainnya.',
     },
   },
 };
 
 export const newsItems = [
   {
+    id: 107,
+    category: 'MTs',
+    date: 'Juli 2026',
+    title: 'Kebersamaan MPLS 2026: Makan Bersama & Shalat Berjamaah',
+    excerpt:
+      'Peserta didik baru MTs Al-Manshuriyah 2026 mengisi energi dengan makan bersama dan melaksanakan shalat berjamaah di sela kegiatan MPLS.',
+    content: [
+      'Di sela rangkaian kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS) MTs Al-Manshuriyah 2026, seluruh peserta didik baru mengikuti kegiatan makan bersama untuk menjaga semangat dan kebersamaan.',
+      'Selain makan bersama, para siswa juga dibiasakan melaksanakan shalat berjamaah sebagai bagian dari pembinaan karakter islami di lingkungan madrasah.',
+    ],
+    highlight: false,
+    image: '/images/gallery/mpls-makan-bersama-2026.jpg',
+  },
+  {
+    id: 106,
+    category: 'MTs',
+    date: 'Juli 2026',
+    title: 'Penutupan MPLS MTs Al-Manshuriyah 2026 Berjalan Lancar',
+    excerpt:
+      'Kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS) MTs Al-Manshuriyah 2026 resmi ditutup dengan penuh kegembiraan dan kebersamaan.',
+    content: [
+      'Penutupan Masa Pengenalan Lingkungan Sekolah (MPLS) MTs Al-Manshuriyah 2026 telah terlaksana dengan lancar dan tertib.',
+      'Terima kasih kepada seluruh panitia, guru, dan pihak yang terlibat, serta selamat datang di keluarga besar ALMAN bagi seluruh peserta didik baru.',
+      'Semoga betah, bahagia, dan mendapatkan ilmu yang bermanfaat sehingga menjadi anak-anak yang sholeh dan sholehah.',
+    ],
+    highlight: true,
+    image: '/images/gallery/penutupan-mpls-2026.jpg',
+  },
+  {
+    id: 105,
+    category: 'MTs',
+    date: '04 Desember 2026',
+    title: 'Jumat Bersalawat & Siraman Ilmu Bersama Bapak Sulthan Shall',
+    excerpt:
+      'Kegiatan rutin Jumat Bersalawat dan siraman ilmu di MTs Al-Manshuriyah untuk menambah wawasan keagamaan serta membentuk karakter siswa.',
+    content: [
+      'MTs Al-Manshuriyah Pagelaran melaksanakan kegiatan Jumat Bersalawat dan siraman ilmu yang disampaikan oleh Bapak Sulthan Shall.',
+      'Seluruh siswa mengikuti kegiatan dengan khidmat dan antusias. Semoga menambah wawasan keagamaan dan dapat diamalkan sebagai bekal kehidupan sehari-hari.',
+    ],
+    highlight: true,
+    image: '/images/gallery/jumat-bersalawat.jpg',
+  },
+  {
+    id: 104,
+    category: 'MTs',
+    date: '10 Agustus 2026',
+    title: 'Apresiasi Atlet POSMAD: Tim Voli & Futsal MTs Al-Manshuriyah Melaju ke Provinsi',
+    excerpt:
+      'Tim Voli Putra, Voli Putri, serta Tim Futsal MTs Al-Manshuriyah resmi melaju mewakili Kabupaten Cianjur di tingkat Provinsi Jawa Barat.',
+    content: [
+      'MTs Al-Manshuriyah Pagelaran memberikan apresiasi setinggi-tingginya kepada para atlet POSMAD yang telah berjuang dan mengharumkan nama madrasah.',
+      'Tim Voli Putra, Tim Voli Putri, serta Tim Futsal MTs Al-Manshuriyah berhasil lolos dan akan melaju mewakili Kabupaten Cianjur di ajang tingkat Provinsi Jawa Barat.',
+      'Semoga seluruh tim diberikan kelancaran, kekompakan, dan hasil terbaik pada pertandingan tingkat provinsi mendatang.',
+    ],
+    highlight: true,
+    image: '/images/gallery/posmad-2026.jpg',
+  },
+  {
+    id: 101,
+    category: 'MTs',
+    date: '06 Desember 2026',
+    title: 'Armada Khusus Siswa ALMAN TRANS Resmi Beroperasi di Pagelaran',
+    excerpt:
+      'Yayasan Perguruan Islam Al-Manshuriyah Pagelaran meluncurkan armada antar-jemput khusus siswa MTs Al-Manshuriyah untuk memudahkan akses belajar.',
+    content: [
+      'Manajemen Yayasan Perguruan Islam Al-Manshuriyah Pagelaran resmi mengoperasikan Armada Khusus Siswa MTs Al-Manshuriyah (ALMAN TRANS) mulai Senin, 7 Desember 2026.',
+      'Rute layanan meliputi Caringin – Rawakalong – Simpang Tangkil – Pasar Pasir Pari – Cibeureum – Kampus ALMAN Pagelaran (serta rute sebaliknya pada jam pulang sekolah).',
+      'Program ini hadir untuk memberikan kenyamanan, keamanan, dan ketepatan waktu bagi seluruh siswa MTs Al-Manshuriyah.',
+    ],
+    highlight: true,
+    image: '/images/gallery/yayasan-kampus.jpg',
+  },
+  {
+    id: 102,
+    category: 'MTs',
+    date: '04 Desember 2026',
+    title: 'Class Meeting MTs Al-Manshuriyah Pagelaran: Bersama Meraih Prestasi',
+    excerpt:
+      'Kegiatan Class Meeting pasca-ujian digelar 07–15 Desember dengan cabang lomba Seni & Kreativitas, Keagamaan, hingga Olahraga.',
+    content: [
+      'MTs Al-Manshuriyah Pagelaran menyelenggarakan Class Meeting pada 07–15 Desember dengan tema "Bersama Meraih Prestasi, Bersatu Dalam Kreasi".',
+      'Berbagai perlombaan digelar untuk menyalurkan bakat siswa, meliputi Baca Sajak/Puisi, Pop Song, Pentas Seni, Kaligrafi, Lomba Adzan & Dakwah, serta Futsal Putra, Voli, Badminton, dan E-Sport.',
+    ],
+    highlight: true,
+    image: '/images/gallery/class-meeting-2026.jpg',
+  },
+  {
+    id: 103,
+    category: 'MTs',
+    date: '28 November 2026',
+    title: 'Pelaksanaan ASAS Tahun Ajaran 2026–2027 Berjalan Tertib dan Lancar',
+    excerpt:
+      'Siswa-siswi MTs Al-Manshuriyah Pagelaran mengikuti Asesmen Sumatif Akhir Semester (ASAS) 2026–2027 dengan penuh semangat dan kedisiplinan.',
+    content: [
+      'Asesmen Sumatif Akhir Semester (ASAS) Tahun Ajaran 2026–2027 di MTs Al-Manshuriyah Pagelaran berlangsung tertib dan lancar.',
+      'Dokumentasi kegiatan dan informasi resmi madrasah juga dapat diikuti melalui Saluran WhatsApp resmi ALMAN 72.',
+    ],
+    highlight: false,
+    image: '/images/gallery/asas-2026.jpg',
+  },
+  {
     id: 1,
     category: 'MTs',
     date: '28 November 2026',
-    title: 'Pembukaan PPDB MTs Al-Manshuriyah Tahun Ajaran 2027/2028 Gelombang 1',
+    title: 'Pembukaan SPMB MTs Al-Manshuriyah Tahun Ajaran 2027/2028 Gelombang 1',
     excerpt:
       'Pendaftaran siswa baru kelas 7 MTs Al-Manshuriyah resmi dibuka dengan potongan biaya pengembangan 30% dan jalur beasiswa prestasi.',
     content: [
-      'MTs Al-Manshuriyah resmi membuka Penerimaan Peserta Didik Baru (PPDB) Gelombang 1 untuk Tahun Ajaran 2027/2028 mulai 1 Desember 2026 hingga 28 Februari 2027.',
-      'Calon siswa lulusan SD/MI dapat mendaftar secara praktis melalui halaman PPDB website ini atau berkonsultasi langsung via WhatsApp dengan Admin PPDB MTs.',
+      'MTs Al-Manshuriyah resmi membuka Sistem Penerimaan Murid Baru (SPMB) Gelombang 1 untuk Tahun Ajaran 2027/2028 mulai 1 Desember 2026 hingga 28 Februari 2027.',
+      'Calon siswa lulusan SD/MI dapat mendaftar secara praktis melalui halaman SPMB website ini atau berkonsultasi langsung via WhatsApp dengan Admin SPMB MTs.',
       'Pada Gelombang 1 tersedia potongan Uang Pengembangan 30%, gratis seragam olahraga, serta jalur khusus beasiswa tahfidz dan prestasi akademik.',
     ],
     highlight: true,
+    image: '/images/gallery/yayasan-kampus.jpg',
   },
   {
     id: 2,
@@ -352,6 +499,7 @@ export const newsItems = [
       'Kabar membanggakan datang dari ajang Kompetisi Sains Madrasah (KSM) tingkat Provinsi. Siswa MTs Al-Manshuriyah, Naufal Hakim, sukses meraih Medali Perak setelah bersaing dengan ratusan peserta dari berbagai daerah.',
       'Pembina Klinik Olimpiade MTs berkomitmen terus memperluas pembinaan minat sains agar semakin banyak siswa yang berani berkompetisi di tingkat nasional.',
     ],
+    image: '/images/gallery/mts-sains.jpg',
   },
   {
     id: 3,
@@ -364,6 +512,7 @@ export const newsItems = [
       'Wakil Kepala Bidang Kesiswaan bersama pembina OSIS menyelenggarakan kegiatan LDKS bertema “Pemimpin Muda Berakhlak & Inovatif” di lingkungan kampus MTs Al-Manshuriyah.',
       'Para peserta mendapatkan materi public speaking, penyusunan program kerja madrasah, hingga simulasi kerja tim.',
     ],
+    image: '/images/gallery/mi-pramuka.jpg',
   },
   {
     id: 4,
@@ -376,6 +525,7 @@ export const newsItems = [
       'Sebanyak 58 siswa kelas 8 dan 9 mengikuti prosesi uji publik dan wisuda tahfidz Al-Qur’an di hadapan para orang tua wali murid.',
       'Dalam kesempatan yang sama, madrasah juga memberikan apresiasi kepada tim Muhadhoroh yang berhasil meraih juara 1 lomba pidato Bahasa Arab tingkat Jabodetabek.',
     ],
+    image: '/images/gallery/ma-prestasi.jpg',
   },
 ];
 
@@ -404,7 +554,7 @@ export const ppdbInfo = {
   steps: [
     {
       step: '01',
-      title: 'Isi Form & Hubungi Admin PPDB',
+      title: 'Isi Form & Hubungi Admin SPMB',
       desc: 'Lengkapi data calon siswa melalui formulir di halaman ini lalu kirim ke WhatsApp Admin MTs Al-Manshuriyah.',
     },
     {

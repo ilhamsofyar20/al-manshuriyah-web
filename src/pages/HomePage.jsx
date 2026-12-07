@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,6 +7,8 @@ import {
   Calendar,
   Camera,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   GraduationCap,
   HeartHandshake,
   Maximize2,
@@ -30,6 +32,23 @@ export default function HomePage() {
   const { foundationInfo, galleryItems, mtsUnit, newsItems, ppdbInfo } = useSchoolData();
   const [activeNews, setActiveNews] = useState(null);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(null);
+  const [bannerIdx, setBannerIdx] = useState(0);
+  const [bannerPaused, setBannerPaused] = useState(false);
+
+  const bannerSlides =
+    Array.isArray(foundationInfo.bannerSlides) && foundationInfo.bannerSlides.length > 0
+      ? foundationInfo.bannerSlides
+      : (galleryItems || []).filter((item) => item?.image).slice(0, 5);
+
+  useEffect(() => {
+    if (bannerSlides.length <= 1 || bannerPaused) return undefined;
+    const timer = setInterval(() => {
+      setBannerIdx((prev) => (prev + 1) % bannerSlides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [bannerSlides.length, bannerPaused]);
+
+  const currentSlideIdx = bannerSlides.length > 0 ? bannerIdx % bannerSlides.length : 0;
 
   const headmasterRecord = (mtsUnit.teachers || []).find(
     (t) => t.name === mtsUnit.headmaster.name || t.category === 'Pimpinan'
@@ -37,6 +56,85 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* 0. AUTO-SLIDING PHOTO BANNER */}
+      {bannerSlides.length > 0 && (
+        <section
+          className="relative w-full h-[260px] sm:h-[340px] lg:h-[420px] overflow-hidden bg-slate-900 border-b border-amber-200/60"
+          onMouseEnter={() => setBannerPaused(true)}
+          onMouseLeave={() => setBannerPaused(false)}
+        >
+          {bannerSlides.map((slide, idx) => (
+            <div
+              key={slide.id || idx}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+                idx === currentSlideIdx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.title || 'Banner MTs Al-Manshuriyah'}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-10 max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1.5 max-w-2xl">
+                  {slide.tag && (
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-bold uppercase tracking-wider">
+                      {slide.tag}
+                    </span>
+                  )}
+                  <h2 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-white drop-shadow">
+                    {slide.title}
+                  </h2>
+                  {slide.caption && (
+                    <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
+                      {slide.caption}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {bannerSlides.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Slide sebelumnya"
+                onClick={() =>
+                  setBannerIdx((prev) => (prev - 1 + bannerSlides.length) % bannerSlides.length)
+                }
+                className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Slide berikutnya"
+                onClick={() => setBannerIdx((prev) => (prev + 1) % bannerSlides.length)}
+                className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
+              <div className="absolute bottom-4 right-5 z-20 flex items-center gap-1.5">
+                {bannerSlides.map((slide, idx) => (
+                  <button
+                    key={slide.id || idx}
+                    type="button"
+                    aria-label={`Pilih slide ${idx + 1}`}
+                    onClick={() => setBannerIdx(idx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      idx === currentSlideIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/60 hover:bg-white'
+                    }`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </section>
+      )}
+
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-hero-warm bg-islamic-pattern border-b border-amber-200/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
@@ -45,7 +143,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 text-xs sm:text-sm font-bold">
                 <Sparkles className="w-4 h-4 text-amber-600" />
-                <span>PPDB MTs Al-Manshuriyah {ppdbInfo.academicYear} Telah Dibuka</span>
+                <span>SPMB MTs Al-Manshuriyah {ppdbInfo.academicYear} Telah Dibuka</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
@@ -58,10 +156,10 @@ export default function HomePage() {
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
-                  to="/ppdb"
+                  to="/SPMB"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5"
                 >
-                  Daftar PPDB Online
+                  Daftar SPMB Online
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -129,7 +227,7 @@ export default function HomePage() {
                     <p className="text-xs text-slate-600">Tersedia jalur beasiswa prestasi & tahfidz</p>
                   </div>
                   <Link
-                    to="/ppdb"
+                    to="/SPMB"
                     className="font-bold text-amber-700 hover:text-amber-800 underline underline-offset-2 shrink-0"
                   >
                     Daftar →
@@ -330,26 +428,38 @@ export default function HomePage() {
               <article
                 key={item.id}
                 onClick={() => setActiveNews(item)}
-                className="flex flex-col justify-between rounded-2xl bg-white border border-amber-200/80 p-5 hover:shadow-lg hover:border-sky-300 transition-all cursor-pointer group"
+                className="flex flex-col justify-between rounded-2xl bg-white border border-amber-200/80 overflow-hidden hover:shadow-lg hover:border-sky-300 transition-all cursor-pointer group"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">
-                      MTs
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-slate-500">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {item.date}
-                    </span>
+                <div>
+                  {item.image && (
+                    <div className="aspect-16/10 bg-sky-50 overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="p-5 space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">
+                        MTs
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-slate-500">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {item.date}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                      {item.excerpt}
+                    </p>
                   </div>
-                  <h3 className="font-bold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                    {item.excerpt}
-                  </p>
                 </div>
-                <div className="pt-4 mt-4 border-t border-amber-100 text-xs font-bold text-amber-700 group-hover:text-amber-800">
+                <div className="px-5 pb-5 pt-3 border-t border-amber-100 text-xs font-bold text-amber-700 group-hover:text-amber-800">
                   Baca selengkapnya →
                 </div>
               </article>
@@ -420,7 +530,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. CTA BANNER PPDB */}
+      {/* 6. CTA BANNER SPMB */}
       <section className="py-14 bg-gradient-to-r from-sky-600 via-cyan-600 to-blue-700 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold">
@@ -436,10 +546,10 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
-              to="/ppdb"
+              to="/SPMB"
               className="px-6 py-3.5 rounded-2xl bg-white text-sky-800 hover:bg-amber-50 font-extrabold text-sm sm:text-base shadow-lg transition-transform hover:-translate-y-0.5"
             >
-              Buka Formulir PPDB
+              Buka Formulir SPMB
             </Link>
             <Link
               to="/kontak"

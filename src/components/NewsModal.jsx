@@ -34,6 +34,11 @@ export default function NewsModal({ item, onClose }) {
         </div>
 
         <div className="p-6 md:p-8 overflow-y-auto space-y-4">
+          {item.image && (
+            <div className="rounded-2xl overflow-hidden border border-amber-200 aspect-video bg-sky-50">
+              <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+            </div>
+          )}
           <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 leading-snug">
             {item.title}
           </h2>

@@ -14,6 +14,8 @@ import NewsPage from './pages/NewsPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
+import NotFoundPage from './pages/NotFoundPage';
+import GradesPage from './pages/GradesPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -38,12 +40,14 @@ export default function App() {
               <Route path="/program" element={<UnitPage />} />
               <Route path="/prestasi" element={<AchievementsPage />} />
               <Route path="/jenjang/:unitId" element={<Navigate to="/program" replace />} />
-              <Route path="/ppdb" element={<PpdbPage />} />
+              <Route path="/spmb" element={<PpdbPage />} />
+              <Route path="/ppdb" element={<Navigate to="/spmb" replace />} />
               <Route path="/galeri" element={<GalleryPage />} />
               <Route path="/berita" element={<NewsPage />} />
               <Route path="/kontak" element={<ContactPage />} />
+              <Route path="/nilai" element={<GradesPage />} />
               <Route path="/admin" element={<AdminPage />} />
-              <Route path="*" element={<HomePage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>
           <Footer />

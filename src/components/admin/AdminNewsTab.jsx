@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { Pencil, Plus, Trash2, X } from 'lucide-react';
+import { Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 
 const emptyForm = {
@@ -11,13 +11,15 @@ const emptyForm = {
   title: '',
   excerpt: '',
   content: '',
+  image: '',
   highlight: false,
 };
 
 export default function AdminNewsTab({ onNotify }) {
-  const { newsItems, saveNewsItem, deleteNewsItem } = useSchoolData();
+  const { newsItems, saveNewsItem, deleteNewsItem, uploadMediaFile } = useSchoolData();
   const [form, setForm] = useState(emptyForm);
   const [editingId, setEditingId] = useState(null);
+  const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const startEdit = (item) => {
@@ -27,6 +29,7 @@ export default function AdminNewsTab({ onNotify }) {
       title: item.title,
       excerpt: item.excerpt,
       content: Array.isArray(item.content) ? item.content.join('\n\n') : item.content || '',
+      image: item.image || '',
       highlight: Boolean(item.highlight),
     });
   };
@@ -34,6 +37,21 @@ export default function AdminNewsTab({ onNotify }) {
   const resetForm = () => {
     setEditingId(null);
     setForm(emptyForm);
+  };
+
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const publicUrl = await uploadMediaFile(file);
+      setForm((prev) => ({ ...prev, image: publicUrl }));
+      onNotify('Foto berita berhasil diunggah.');
+    } catch (err) {
+      onNotify(err.message || 'Gagal mengunggah foto berita.', 'error');
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -106,6 +124,47 @@ export default function AdminNewsTab({ onNotify }) {
           />
         </div>
 
+        {/* Upload Foto Berita */}
+        <div className="space-y-2">
+          <label className="block text-xs font-bold text-slate-600">
+            Foto Berita (Opsional)
+          </label>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+              <Upload className="w-3.5 h-3.5" />
+              {uploading ? 'Mengunggah...' : form.image ? 'Ganti Foto' : 'Upload Foto Berita'}
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                className="hidden"
+                disabled={uploading}
+              />
+            </label>
+            {form.image && (
+              <button
+                type="button"
+                onClick={() => setForm((prev) => ({ ...prev, image: '' }))}
+                className="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold cursor-pointer"
+              >
+                Hapus Foto
+              </button>
+            )}
+          </div>
+          <input
+            type="text"
+            value={form.image}
+            onChange={(e) => setForm({ ...form, image: e.target.value })}
+            placeholder="Atau tempel URL foto langsung"
+            className="w-full px-3.5 py-1.5 rounded-xl border border-amber-200 bg-[#FFFDF7] text-xs"
+          />
+          {form.image && (
+            <div className="rounded-xl overflow-hidden border border-amber-200 aspect-video bg-slate-100">
+              <img src={form.image} alt="Pratinjau" className="w-full h-full object-cover" />
+            </div>
+          )}
+        </div>
+
         <div>
           <label className="block text-xs font-bold text-slate-600 mb-1">Ringkasan Singkat *</label>
           <textarea
@@ -133,7 +192,7 @@ export default function AdminNewsTab({ onNotify }) {
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || uploading}
           className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer disabled:opacity-60"
         >
           <Plus className="w-4 h-4" />
@@ -151,15 +210,24 @@ export default function AdminNewsTab({ onNotify }) {
             key={item.id}
             className="rounded-2xl bg-white border border-amber-200 p-4 flex items-start justify-between gap-4"
           >
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs">
-                <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">
-                  MTs
-                </span>
-                <span className="text-slate-500">{item.date}</span>
+            <div className="flex items-start gap-3.5 min-w-0">
+              {item.image && (
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-20 h-14 rounded-xl object-cover shrink-0 border border-amber-100"
+                />
+              )}
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 font-bold">
+                    MTs
+                  </span>
+                  <span className="text-slate-500">{item.date}</span>
+                </div>
+                <p className="font-bold text-slate-900 text-sm">{item.title}</p>
+                <p className="text-xs text-slate-600 line-clamp-2">{item.excerpt}</p>
               </div>
-              <p className="font-bold text-slate-900 text-sm">{item.title}</p>
-              <p className="text-xs text-slate-600 line-clamp-2">{item.excerpt}</p>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button

@@ -10,19 +10,23 @@ const statusOptions = [
   { value: 'diterima', label: 'Diterima', cls: 'bg-emerald-100 text-emerald-800' },
 ];
 
-export default function AdminPpdbTab({ onNotify }) {
-  const { ppdbRegistrations, mtsUnit, updatePpdbRegistrationStatus, deletePpdbRegistration } =
-    useSchoolData();
+export default function AdminSPMBTab({ onNotify }) {
+  const {
+    ppdbRegistrations: SPMBRegistrations = [],
+    mtsUnit,
+    updatePpdbRegistrationStatus: updateSPMBRegistrationStatus,
+    deletePpdbRegistration: deleteSPMBRegistration,
+  } = useSchoolData();
   const [filterStatus, setFilterStatus] = useState('all');
 
   const filtered =
     filterStatus === 'all'
-      ? ppdbRegistrations
-      : ppdbRegistrations.filter((r) => r.status === filterStatus);
+      ? SPMBRegistrations
+      : SPMBRegistrations.filter((r) => r.status === filterStatus);
 
   const handleStatusChange = async (id, nextStatus) => {
     try {
-      await updatePpdbRegistrationStatus(id, nextStatus);
+      await updateSPMBRegistrationStatus(id, nextStatus);
       onNotify('Status pendaftar berhasil diperbarui.');
     } catch (err) {
       onNotify(err.message || 'Gagal memperbarui status.', 'error');
@@ -31,7 +35,7 @@ export default function AdminPpdbTab({ onNotify }) {
 
   const handleDelete = async (id) => {
     try {
-      await deletePpdbRegistration(id);
+      await deleteSPMBRegistration(id);
       onNotify('Data pendaftar dihapus.');
     } catch (err) {
       onNotify(err.message || 'Gagal menghapus data.', 'error');
@@ -43,10 +47,10 @@ export default function AdminPpdbTab({ onNotify }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">
-            Rekap Pendaftar PPDB {mtsUnit.name}
+            Rekap Pendaftar SPMB {mtsUnit.name}
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            Calon siswa baru yang mengisi formulir PPDB otomatis tercatat di sini.
+            Calon siswa baru yang mengisi formulir SPMB otomatis tercatat di sini.
           </p>
         </div>
 
@@ -60,7 +64,7 @@ export default function AdminPpdbTab({ onNotify }) {
                 : 'bg-white border border-amber-200 text-slate-600 hover:bg-sky-50'
             }`}
           >
-            Semua ({ppdbRegistrations.length})
+            Semua ({SPMBRegistrations.length})
           </button>
           {statusOptions.map((st) => (
             <button
@@ -84,7 +88,7 @@ export default function AdminPpdbTab({ onNotify }) {
           <UserCheck className="w-8 h-8 text-sky-400 mx-auto" />
           <p className="font-bold text-slate-700 text-sm">Belum ada data pendaftar</p>
           <p className="text-xs text-slate-500">
-            Saat orang tua mengirim formulir di halaman PPDB, datanya akan muncul di tabel ini.
+            Saat orang tua mengirim formulir di halaman SPMB, datanya akan muncul di tabel ini.
           </p>
         </div>
       ) : (
@@ -134,7 +138,7 @@ export default function AdminPpdbTab({ onNotify }) {
                         <a
                           href={buildWhatsAppUrl(
                             cleanPhone,
-                            `Assalamu'alaikum Bapak/Ibu ${row.parent_name}, menindaklanjuti pendaftaran PPDB ${mtsUnit.name} untuk ananda ${row.student_name}.`
+                            `Assalamu'alaikum Bapak/Ibu ${row.parent_name}, menindaklanjuti pendaftaran SPMB ${mtsUnit.name} untuk ananda ${row.student_name}.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"

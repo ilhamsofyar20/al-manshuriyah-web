@@ -5,7 +5,9 @@ import {
   CloudUpload,
   Database,
   ExternalLink,
+  FileSpreadsheet,
   GraduationCap,
+  Image,
   Lock,
   LogOut,
   Newspaper,
@@ -23,15 +25,19 @@ import AdminAchievementsTab from '../components/admin/AdminAchievementsTab';
 import AdminStaffTab from '../components/admin/AdminStaffTab';
 import AdminUnitsTab from '../components/admin/AdminUnitsTab';
 import AdminSettingsTab from '../components/admin/AdminSettingsTab';
+import AdminBannerTab from '../components/admin/AdminBannerTab';
+import AdminGradesTab from '../components/admin/AdminGradesTab';
 
 const tabs = [
-  { id: 'ppdb', label: 'Pendaftar PPDB', icon: Users },
+  { id: 'SPMB', label: 'Pendaftar SPMB', icon: Users },
+  { id: 'grades', label: 'Nilai Siswa', icon: FileSpreadsheet },
+  { id: 'banner', label: 'Banner Beranda', icon: Image },
   { id: 'news', label: 'Berita', icon: Newspaper },
   { id: 'gallery', label: 'Galeri Foto', icon: Camera },
   { id: 'achievements', label: 'Prestasi', icon: Trophy },
   { id: 'staff', label: 'Guru & Staff TU', icon: UserCheck },
   { id: 'units', label: 'Akademik & Biaya MTs', icon: GraduationCap },
-  { id: 'settings', label: 'Kontak, Visi & PPDB', icon: Settings },
+  { id: 'settings', label: 'Kontak, Visi & SPMB', icon: Settings },
 ];
 
 export default function AdminPage() {
@@ -51,7 +57,7 @@ export default function AdminPage() {
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('ppdb');
+  const [activeTab, setActiveTab] = useState('SPMB');
   const [toast, setToast] = useState(null);
   const [seeding, setSeeding] = useState(false);
 
@@ -105,7 +111,7 @@ export default function AdminPage() {
             </span>
             <h1 className="text-2xl font-extrabold text-slate-900">Dashboard Admin</h1>
             <p className="text-xs sm:text-sm text-slate-500">
-              Kelola berita, galeri kegiatan, informasi akademik, kontak WA, dan pendaftar PPDB.
+              Kelola berita, galeri kegiatan, informasi akademik, kontak WA, dan pendaftar SPMB.
             </p>
           </div>
 
@@ -281,37 +287,47 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* Tab Bar */}
-        <div className="flex flex-wrap gap-2 border-b border-amber-200 pb-4">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-sky-600 text-white shadow-sm'
-                    : 'bg-white border border-amber-200 text-slate-700 hover:bg-sky-50'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        {/* Sidebar + Active Tab Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <aside className="lg:col-span-3 lg:sticky lg:top-24 rounded-2xl bg-white border border-amber-200 p-3 space-y-1 shadow-sm">
+            <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Menu Pengelola
+            </p>
+            <nav className="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0 lg:w-full text-left ${
+                      active
+                        ? 'bg-sky-600 text-white shadow-sm'
+                        : 'text-slate-700 hover:bg-sky-50 hover:text-sky-800'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
 
-        {/* Active Tab Content */}
-        {activeTab === 'ppdb' && <AdminPpdbTab onNotify={notify} />}
-        {activeTab === 'news' && <AdminNewsTab onNotify={notify} />}
-        {activeTab === 'gallery' && <AdminGalleryTab onNotify={notify} />}
-        {activeTab === 'achievements' && <AdminAchievementsTab onNotify={notify} />}
-        {activeTab === 'staff' && <AdminStaffTab onNotify={notify} />}
-        {activeTab === 'units' && <AdminUnitsTab onNotify={notify} />}
-        {activeTab === 'settings' && <AdminSettingsTab onNotify={notify} />}
+          <div className="lg:col-span-9 min-w-0">
+            {activeTab === 'SPMB' && <AdminPpdbTab onNotify={notify} />}
+            {activeTab === 'grades' && <AdminGradesTab onNotify={notify} />}
+            {activeTab === 'banner' && <AdminBannerTab onNotify={notify} />}
+            {activeTab === 'news' && <AdminNewsTab onNotify={notify} />}
+            {activeTab === 'gallery' && <AdminGalleryTab onNotify={notify} />}
+            {activeTab === 'achievements' && <AdminAchievementsTab onNotify={notify} />}
+            {activeTab === 'staff' && <AdminStaffTab onNotify={notify} />}
+            {activeTab === 'units' && <AdminUnitsTab onNotify={notify} />}
+            {activeTab === 'settings' && <AdminSettingsTab onNotify={notify} />}
+          </div>
+        </div>
       </div>
     </div>
   );

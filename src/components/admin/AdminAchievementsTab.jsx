@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Pencil, Plus, Search, Trash2, Trophy, Upload, X } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 

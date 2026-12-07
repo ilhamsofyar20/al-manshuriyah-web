@@ -69,8 +69,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/ppdb" className="hover:text-amber-300 transition-colors">
-                  PPDB Online {ppdbInfo.academicYear}
+                <Link to="/SPMB" className="hover:text-amber-300 transition-colors">
+                  SPMB Online {ppdbInfo.academicYear}
                 </Link>
               </li>
               <li>

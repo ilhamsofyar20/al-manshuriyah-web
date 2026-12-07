@@ -1,13 +1,13 @@
-# Website MTs Al-Manshuriyah
+﻿# Website MTs Al-Manshuriyah
 
-Portal resmi **Madrasah Tsanawiyah (MTs) Al-Manshuriyah** di bawah naungan Yayasan Perguruan Al-Manshuriyah, dilengkapi PPDB Online terhubung WhatsApp, Galeri Kegiatan, Berita, dan **Dashboard Admin (`/admin`)** berbasis **Supabase**.
+Portal resmi **Madrasah Tsanawiyah (MTs) Al-Manshuriyah** di bawah naungan Yayasan Perguruan Al-Manshuriyah, dilengkapi SPMB Online terhubung WhatsApp, Galeri Kegiatan, Berita, dan **Dashboard Admin (`/admin`)** berbasis **Supabase**.
 
 ## Fitur Utama
 - **Beranda & Profil Madrasah (`/`, `/profil`):** Identitas MTs Al-Manshuriyah, sambutan kepala madrasah, visi & misi, daftar guru, dan fasilitas madrasah.
 - **Akademik & Program (`/program`):** Kurikulum Merdeka & Kemenag, program unggulan, jadwal kegiatan harian, ekstrakurikuler, prestasi siswa, dan estimasi biaya.
 - **Galeri Kegiatan (`/galeri`):** Dokumentasi foto berfilter label kegiatan dengan tampilan *lightbox*.
-- **PPDB Online (`/ppdb`):** Formulir pendaftaran kelas 7 yang otomatis menyusun pesan WhatsApp ke Admin PPDB MTs sekaligus mencatat pendaftar ke database Supabase.
-- **Dashboard Admin (`/admin`):** Kelola pendaftar PPDB masuk, berita, upload foto galeri, akademik & biaya MTs, serta kontak WhatsApp, peta lokasi, visi-misi, dan jadwal PPDB.
+- **SPMB Online (`/SPMB`):** Formulir pendaftaran kelas 7 yang otomatis menyusun pesan WhatsApp ke Admin SPMB MTs sekaligus mencatat pendaftar ke database Supabase.
+- **Dashboard Admin (`/admin`):** Kelola pendaftar SPMB masuk, berita, upload foto galeri, akademik & biaya MTs, serta kontak WhatsApp, peta lokasi, visi-misi, dan jadwal SPMB.
 
 ## Menjalankan Secara Lokal
 ```bash

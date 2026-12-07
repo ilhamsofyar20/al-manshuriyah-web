@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Users } from 'lucide-react';
 import { useSchoolData } from '../context/useSchoolData';
 import StaffDirectory from '../components/StaffDirectory';
@@ -60,10 +60,10 @@ export default function StaffPage() {
             Kembali ke Profil, Visi & Misi Madrasah
           </Link>
           <Link
-            to="/ppdb"
+            to="/SPMB"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm"
           >
-            Daftar PPDB Sekarang
+            Daftar SPMB Sekarang
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
