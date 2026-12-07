@@ -17,7 +17,7 @@ export default function ProfilePage() {
           <span className="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold uppercase tracking-wider">
             Tentang Madrasah
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
             {foundationInfo.name}
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
@@ -129,13 +129,13 @@ export default function ProfilePage() {
             {foundationInfo.sharedFacilities.map((fac) => (
               <div
                 key={fac.name}
-                className="rounded-2xl bg-white border border-amber-200/80 overflow-hidden flex flex-col"
+                className="group rounded-2xl bg-white border border-amber-200/80 overflow-hidden flex flex-col card-motion hover:shadow-lg hover:border-sky-300"
               >
                 {fac.image && (
                   <img
                     src={fac.image}
                     alt={fac.name}
-                    className="w-full h-40 object-cover border-b border-amber-100"
+                    className="w-full h-40 object-cover border-b border-amber-100 transition-transform duration-500 group-hover:scale-105"
                   />
                 )}
                 <div className="p-5 space-y-2">

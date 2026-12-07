@@ -19,15 +19,21 @@ import GalleryModal from '../components/GalleryModal';
 import StaffDirectory from '../components/StaffDirectory';
 
 export default function UnitPage() {
-  const { galleryItems, mtsUnit } = useSchoolData();
+  const { mtsUnit } = useSchoolData();
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(null);
 
   return (
     <div className="bg-[#FFFDF7]">
       {/* Hero Akademik MTs */}
-      <section className={`bg-gradient-to-r ${mtsUnit.gradientClass} text-white py-14 md:py-18`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
+      <section className={`relative overflow-hidden bg-gradient-to-r ${mtsUnit.gradientClass} text-white py-14 md:py-18`}>
+        <img
+          src="/images/gallery/kampus-almanshuriyah.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl space-y-4">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold">
               <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs">
                 {mtsUnit.code} · {mtsUnit.accreditation}
@@ -36,8 +42,8 @@ export default function UnitPage() {
                 {mtsUnit.level} ({mtsUnit.ageRange})
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
-              Akademik & Program {mtsUnit.name}
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
+              Akademik &amp; Program <span className="whitespace-nowrap">{mtsUnit.name}</span>
             </h1>
             <p className="text-base sm:text-lg text-white/95 font-medium italic">
               “{mtsUnit.tagline}”
@@ -187,89 +193,66 @@ export default function UnitPage() {
           </div>
         </div>
 
-        {/* Prestasi Siswa */}
-        <div className="rounded-3xl bg-sky-900 text-white p-7 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <Trophy className="w-6 h-6 text-amber-300" />
-              <h2 className="text-xl font-extrabold">Prestasi Siswa</h2>
-            </div>
-            <Link
-              to="/prestasi"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-300 hover:text-amber-200"
-            >
-              Lihat galeri prestasi lengkap
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+        {/* Jadwal Seragam Sekolah (Senin – Sabtu) */}
+        <div className="rounded-3xl bg-white border border-amber-200 p-7 space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-xl font-extrabold text-slate-900">
+              Jadwal Seragam Sekolah (Senin – Sabtu)
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500">
+              Ketentuan pemakaian seragam harian siswa-siswi MTs Al-Manshuriyah.
+            </p>
           </div>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {mtsUnit.achievements.map((ach) => (
-              <li key={ach} className="flex items-start gap-2.5 text-sm text-sky-50">
-                <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0 mt-1.5" />
-                <span>{ach}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Direktori Guru, Wali Kelas & Staff TU */}
-        <StaffDirectory
-          staffList={mtsUnit.teachers}
-          title="Pimpinan, Guru, Wali Kelas & Staff TU"
-        />
-
-        {/* Galeri Kegiatan MTs */}
-        <div className="rounded-3xl bg-[#FEF9EE] border border-amber-200 p-7 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <Camera className="w-6 h-6 text-sky-700" />
-              <h2 className="text-xl font-extrabold text-slate-900">Galeri Kegiatan Siswa</h2>
-            </div>
-            <Link
-              to="/galeri"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-700 hover:text-sky-800"
-            >
-              Lihat semua galeri
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {galleryItems.slice(0, 3).map((item, idx) => (
-              <figure
-                key={item.id}
-                onClick={() => setActiveGalleryIdx(idx)}
-                className="group rounded-2xl bg-white border border-amber-200/80 overflow-hidden shadow-xs hover:shadow-lg transition-all cursor-pointer"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                day: 'Senin',
+                name: 'Seragam Putih – Putih',
+                desc: 'Kemeja putih, celana/rok putih, berdasi, dan memakai topi upacara.',
+                image: '/images/uniforms/seragam-putih-biru.jpg',
+              },
+              {
+                day: 'Selasa – Rabu',
+                name: 'Seragam Putih – Biru',
+                desc: 'Kemeja putih, celana/rok biru tua, dan memakai dasi lengkap.',
+                image: '/images/uniforms/seragam-putih-biru.jpg',
+              },
+              {
+                day: 'Kamis',
+                name: 'Seragam Putih – Kotak-Kotak',
+                desc: 'Kemeja putih dipadukan dengan celana/rok motif kotak-kotak khas MTs.',
+                image: '/images/uniforms/seragam-batik.jpg',
+              },
+              {
+                day: 'Jumat – Sabtu',
+                name: 'Seragam Pramuka',
+                desc: 'Seragam Pramuka Penggalang lengkap dengan hasduk merah putih.',
+                image: '/images/uniforms/seragam-pramuka.jpg',
+              },
+            ].map((u) => (
+              <div
+                key={u.day}
+                className="group rounded-2xl bg-[#FFFDF7] border border-amber-200 overflow-hidden flex flex-col card-motion hover:shadow-lg hover:border-sky-300"
               >
-                <div className="relative aspect-16/10 bg-sky-50 overflow-hidden">
+                <div className="h-44 w-full overflow-hidden bg-slate-100">
                   <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
+                    src={u.image}
+                    alt={`${u.day} - ${u.name}`}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-sky-600/95 text-white text-[11px] font-bold">
-                    {item.tag}
-                  </div>
-                  <div className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-white/90 text-sky-700 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </div>
                 </div>
-                <figcaption className="p-4">
-                  <p className="font-bold text-slate-900 text-sm leading-snug">{item.title}</p>
-                  <p className="text-xs text-slate-500 mt-1">{item.date}</p>
-                </figcaption>
-              </figure>
+                <div className="p-4 space-y-1.5">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">
+                    {u.day}
+                  </span>
+                  <h3 className="font-bold text-slate-900 text-sm">{u.name}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{u.desc}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </div>
-
-      <GalleryModal
-        items={galleryItems.slice(0, 3)}
-        currentIndex={activeGalleryIdx}
-        onClose={() => setActiveGalleryIdx(null)}
-        onNavigate={(nextIdx) => setActiveGalleryIdx(nextIdx)}
-      />
     </div>
   );
 }

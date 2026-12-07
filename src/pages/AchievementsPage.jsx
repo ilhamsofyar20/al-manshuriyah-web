@@ -51,17 +51,23 @@ export default function AchievementsPage() {
   return (
     <div className="bg-[#FFFDF7] min-h-[75vh]">
       {/* Header Banner */}
-      <section className="bg-hero-warm bg-islamic-pattern border-b border-amber-200/70 py-14">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <section className="relative overflow-hidden bg-hero-warm bg-islamic-pattern border-b border-amber-200/70 py-14">
+        <img
+          src="/images/gallery/koleksi-piala.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+        />
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
             <Trophy className="w-3.5 h-3.5 text-amber-600" />
             Jejak Juara & Penghargaan
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
             Prestasi {foundationInfo.name}
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Dokumentasi pencapaian akademik, sains, tahfidz, bahasa, kepramukaan, hingga olahraga
+            Dokumentasi pencapaian akademik, sains, bahasa, kepramukaan, hingga olahraga
             yang diraih siswa-siswi {foundationInfo.name} dari tahun ke tahun.
           </p>
         </div>
@@ -208,7 +214,7 @@ export default function AchievementsPage() {
         <div className="rounded-3xl bg-gradient-to-r from-sky-700 via-sky-600 to-blue-700 text-white p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5">
             <h3 className="text-xl sm:text-2xl font-extrabold">
-              Punya Prestasi Akademik, Tahfidz, atau Olahraga?
+              Punya Prestasi Akademik, Seni, atau Olahraga?
             </h3>
             <p className="text-sm text-sky-100">
               {foundationInfo.name} menyediakan jalur beasiswa khusus bagi calon siswa berprestasi.

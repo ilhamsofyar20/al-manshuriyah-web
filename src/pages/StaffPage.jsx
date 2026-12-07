@@ -20,7 +20,7 @@ export default function StaffPage() {
             <Users className="w-3.5 h-3.5" />
             Profil Madrasah · Sumber Daya Manusia
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
             Guru, Wali Kelas & Staff TU
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">

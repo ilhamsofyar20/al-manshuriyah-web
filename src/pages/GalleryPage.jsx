@@ -23,7 +23,7 @@ export default function GalleryPage() {
             <Camera className="w-3.5 h-3.5" />
             Dokumentasi Aktivitas
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
             Galeri Kegiatan MTs Al-Manshuriyah
           </h1>
           <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">

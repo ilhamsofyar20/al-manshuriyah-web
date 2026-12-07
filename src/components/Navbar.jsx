@@ -26,31 +26,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-[#FFFDF7]/95 backdrop-blur-md">
-      {/* Running Text Bar */}
-      <div className="bg-gradient-to-r from-sky-700 via-sky-600 to-blue-700 text-sky-50 text-xs py-1.5 overflow-hidden">
-        <div className="animate-marquee">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 pr-8 font-medium">
-              <span>
-                ✦ Selamat Datang di Portal Resmi {foundationInfo.name} · Terakreditasi A
-              </span>
-              <span>
-                ✦ Program Unggulan: Tahfidz Al-Qur&apos;an, Kurikulum Merdeka &amp; Kemenag, Sains &amp; Bahasa
-              </span>
-              <span>
-                ✦ Kegiatan Siswa: Pramuka, Futsal, Paskibra, Seni Hadroh &amp; Kaligrafi
-              </span>
-              <Link
-                to="/SPMB"
-                className="font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2"
-              >
-                ✦ SPMB {ppdbInfo.academicYear} Dibuka · Daftar Sekarang →
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Main Nav */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-18">

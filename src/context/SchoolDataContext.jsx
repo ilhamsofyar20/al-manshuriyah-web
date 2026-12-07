@@ -179,6 +179,12 @@ export function SchoolDataProvider({ children }) {
         if (unitData.feeSummary?.spp && /400\.000/i.test(unitData.feeSummary.spp)) {
           unitData.feeSummary = defaultUnits.mts.feeSummary;
         }
+        if (
+          Array.isArray(unitData.programs) &&
+          unitData.programs[0]?.title === 'Klinik Olimpiade (KSM)'
+        ) {
+          unitData.programs = defaultUnits.mts.programs;
+        }
         if (Array.isArray(unitData.achievementItems)) {
           const extraAch = (defaultUnits.mts.achievementItems || []).filter(
             (d) =>
@@ -209,6 +215,17 @@ export function SchoolDataProvider({ children }) {
                   : item
               );
             }
+            if (sanitizedFoundation.subTagline && /Tahfidz/i.test(sanitizedFoundation.subTagline)) {
+              sanitizedFoundation.subTagline = defaultFoundationInfo.subTagline;
+            }
+            if (
+              Array.isArray(sanitizedFoundation.pillars) &&
+              !sanitizedFoundation.pillars.some((p) =>
+                /Unggul Prestasi Olahraga/i.test(p?.title || '')
+              )
+            ) {
+              sanitizedFoundation.pillars = defaultFoundationInfo.pillars;
+            }
             if (Array.isArray(sanitizedFoundation.sharedFacilities)) {
               sanitizedFoundation.sharedFacilities = sanitizedFoundation.sharedFacilities.map(
                 (fac, idx) => {
@@ -219,9 +236,6 @@ export function SchoolDataProvider({ children }) {
                   return { ...fac, image: fallbackFac?.image || '' };
                 }
               );
-            }
-            if (sanitizedFoundation.waAdminName && /awow/i.test(sanitizedFoundation.waAdminName)) {
-              sanitizedFoundation.waAdminName = defaultFoundationInfo.waAdminName;
             }
             if (sanitizedFoundation.waAdminRole && /PPDB/i.test(sanitizedFoundation.waAdminRole)) {
               sanitizedFoundation.waAdminRole = sanitizedFoundation.waAdminRole.replace(/PPDB/gi, 'SPMB');

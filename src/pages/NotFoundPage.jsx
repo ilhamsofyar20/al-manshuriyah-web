@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Compass, Home } from 'lucide-react';
+import { ArrowRight, Compass, Home } from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
@@ -29,11 +29,11 @@ export default function NotFoundPage() {
             Kembali ke Beranda
           </Link>
           <Link
-            to="/spmb"
+            to="/SPMB"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" />
             Info SPMB
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

@@ -86,7 +86,7 @@ export default function SPMBPage() {
             <Sparkles className="w-3.5 h-3.5" />
             SPMB Tahun Ajaran {ppdbInfo.academicYear}
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
             Sistem Penerimaan Murid Baru {mtsUnit.name}
           </h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
@@ -237,7 +237,7 @@ export default function SPMBPage() {
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Misal: Ingin menanyakan jalur beasiswa tahfidz atau jadwal survei madrasah"
+                  placeholder="Misal: Ingin menanyakan jalur prestasi olahraga atau jadwal survei madrasah"
                   className="w-full px-4 py-2.5 rounded-xl border border-amber-200 bg-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
                 />
               </div>

@@ -23,6 +23,8 @@ export default function AdminUnitsTab({ onNotify }) {
     (mtsUnit.extracurriculars || []).join('\n')
   );
   const [achievementsText, setAchievementsText] = useState(mtsUnit.achievements.join('\n'));
+  const [programs, setPrograms] = useState(mtsUnit.programs || []);
+  const [uploadingProgIdx, setUploadingProgIdx] = useState(null);
   const [schedule, setSchedule] = useState(mtsUnit.schedule || []);
   const [saving, setSaving] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -76,6 +78,7 @@ export default function AdminUnitsTab({ onNotify }) {
           .split('\n')
           .map((s) => s.trim())
           .filter(Boolean),
+        programs: programs.filter((p) => p.title.trim() || p.desc.trim()),
         schedule: schedule.filter((row) => row.time.trim() || row.activity.trim()),
       });
       onNotify('Data akademik, biaya & profil MTs berhasil disimpan.');
@@ -296,6 +299,115 @@ export default function AdminUnitsTab({ onNotify }) {
               onChange={(e) => setAchievementsText(e.target.value)}
               className="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-sm"
             />
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-amber-100 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <label className="block text-xs font-bold text-slate-600">
+                Program Unggulan MTs (Beranda)
+              </label>
+              <p className="text-[11px] text-slate-400">
+                Ubah judul, deskripsi, dan foto 4 kartu Program Unggulan di halaman depan.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setPrograms((prev) => [...prev, { title: '', desc: '', image: '' }])
+              }
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Tambah Program
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {programs.map((prog, idx) => (
+              <div
+                key={idx}
+                className="p-3.5 rounded-xl border border-amber-200 bg-[#FFFDF7] space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <input
+                    type="text"
+                    value={prog.title}
+                    onChange={(e) =>
+                      setPrograms((prev) =>
+                        prev.map((item, i) =>
+                          i === idx ? { ...item, title: e.target.value } : item
+                        )
+                      )
+                    }
+                    placeholder="Judul Program Unggulan"
+                    className="flex-1 px-3 py-1.5 rounded-lg border border-amber-200 bg-white text-xs font-bold"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setPrograms((prev) => prev.filter((_, i) => i !== idx))}
+                    className="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 cursor-pointer"
+                    title="Hapus program"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  value={prog.desc}
+                  onChange={(e) =>
+                    setPrograms((prev) =>
+                      prev.map((item, i) =>
+                        i === idx ? { ...item, desc: e.target.value } : item
+                      )
+                    )
+                  }
+                  placeholder="Deskripsi singkat program..."
+                  className="w-full px-3 py-1.5 rounded-lg border border-amber-200 bg-white text-xs"
+                />
+                <div className="flex items-center gap-2.5">
+                  {prog.image && (
+                    <img
+                      src={prog.image}
+                      alt={prog.title}
+                      className="w-14 h-10 rounded-lg object-cover border border-amber-200 shrink-0"
+                    />
+                  )}
+                  <label className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                    <Upload className="w-3 h-3" />
+                    {uploadingProgIdx === idx
+                      ? 'Mengunggah...'
+                      : prog.image
+                        ? 'Ganti Foto'
+                        : 'Upload Foto'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingProgIdx(idx);
+                        try {
+                          const publicUrl = await uploadMediaFile(file);
+                          setPrograms((prev) =>
+                            prev.map((item, i) =>
+                              i === idx ? { ...item, image: publicUrl } : item
+                            )
+                          );
+                          onNotify('Foto program berhasil diunggah. Klik Simpan untuk menerapkan.');
+                        } catch (err) {
+                          onNotify(err.message || 'Gagal mengunggah foto.', 'error');
+                        } finally {
+                          setUploadingProgIdx(null);
+                        }
+                      }}
+                      className="hidden"
+                      disabled={uploadingProgIdx === idx}
+                    />
+                  </label>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

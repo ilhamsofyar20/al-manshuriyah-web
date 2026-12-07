@@ -14,13 +14,8 @@ export default function ContactPage() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const rawMapUrl = foundationInfo.mapEmbedUrl || '';
   const mapUrl =
-    !rawMapUrl || /Jakarta,Indonesia/i.test(rawMapUrl)
-      ? `https://maps.google.com/maps?q=${encodeURIComponent(
-          foundationInfo.address || 'MTs Al-Manshuriyah Sukamaju Jawa Barat'
-        )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
-      : rawMapUrl;
+    'https://maps.google.com/maps?q=-7.1951582,107.1467347&t=&z=17&ie=UTF8&iwloc=&output=embed';
 
   const handleVisitSubmit = (e) => {
     e.preventDefault();
@@ -149,9 +144,7 @@ export default function ContactPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 pt-3 px-2">
               <p className="text-xs text-slate-600">{foundationInfo.address}</p>
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                  foundationInfo.address || 'MTs Al-Manshuriyah'
-                )}`}
+                href="https://www.google.com/maps/place/MTs+AL+MANSHURIYAH+PAGELARAN/@-7.1951582,107.1467347,17z"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 hover:text-sky-800"
@@ -224,7 +217,7 @@ export default function ContactPage() {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-sky-500 bg-white"
                 >
                   <option>Survei Lingkungan & Konsultasi SPMB</option>
-                  <option>Informasi Program Tahfidz & Kurikulum</option>
+                  <option>Informasi Program Olahraga &amp; Kurikulum</option>
                   <option>Keperluan Tata Usaha / Surat-Menyurat</option>
                 </select>
               </div>

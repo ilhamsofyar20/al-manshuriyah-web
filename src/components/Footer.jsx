@@ -38,17 +38,30 @@ export default function Footer() {
               Program Unggulan
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {mtsUnit.programs.map((prog) => (
-                <li key={prog.title}>
-                  <Link
-                    to="/program"
-                    className="hover:text-amber-300 transition-colors flex items-center gap-2"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                    <span>{prog.title}</span>
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/program" className="hover:text-amber-300 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                  <span>Akademik &amp; Kurikulum</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/nilai" className="hover:text-amber-300 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                  <span>Portal Nilai Siswa &amp; Guru</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/prestasi" className="hover:text-amber-300 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                  <span>Prestasi Olahraga &amp; Akademik</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/galeri" className="hover:text-amber-300 transition-colors flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+                  <span>Galeri Kegiatan Siswa</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -91,15 +104,6 @@ export default function Footer() {
               <li>
                 <Link to="/kontak" className="hover:text-amber-300 transition-colors">
                   Hubungi Tata Usaha
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/admin"
-                  className="inline-flex items-center gap-1.5 text-amber-300/90 hover:text-amber-200 transition-colors font-semibold"
-                >
-                  <Lock className="w-3.5 h-3.5" />
-                  Dashboard Admin
                 </Link>
               </li>
             </ul>

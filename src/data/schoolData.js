@@ -13,11 +13,11 @@ export const foundationInfo = {
   shortName: 'MTs Al-Manshuriyah',
   tagline: 'Membentuk Generasi Qur’ani, Unggul Sains, Disiplin & Berakhlak Mulia',
   subTagline:
-    'Madrasah Tsanawiyah (setara SMP) di bawah naungan Yayasan Perguruan Al-Manshuriyah yang memadukan Kurikulum Merdeka & Kemenag, program Tahfidz Al-Qur’an, sains, dan pembinaan karakter remaja.',
+    'Madrasah Tsanawiyah (setara SMP) di bawah naungan Yayasan Perguruan Al-Manshuriyah yang memadukan Kurikulum Merdeka & Kemenag, pembinaan prestasi olahraga, sains, dan karakter remaja.',
   foundedYear: 1998,
-  address: 'Jl. Pendidikan Raya No. 45, Kec. Sukamaju, Kab. Sejahtera, Jawa Barat 17510',
+  address: 'Jl. Raya Pagelaran, Kec. Pagelaran, Kab. Cianjur, Jawa Barat 43266',
   email: 'info@mtsalmanshuriyah.sch.id',
-  phone: '(021) 8899-4567',
+  phone: '0812-3456-7890',
   whatsappCenter: '6281234567892',
   operationalHours: 'Senin – Sabtu, 07.00 – 15.00 WIB',
   mapEmbedUrl: 'https://www.google.com/maps?q=Jakarta,Indonesia&output=embed',
@@ -40,14 +40,14 @@ export const foundationInfo = {
     message: [
       'Assalamu’alaikum Warahmatullahi Wabarakatuh.',
       'Selamat datang di portal resmi Madrasah Tsanawiyah (MTs) Al-Manshuriyah. Kami hadir mendampingi putra-putri Anda di fase remaja (kelas 7–9) agar tumbuh menjadi pribadi yang kokoh imannya, santun akhlaknya, dan siap bersaing dalam bidang sains maupun teknologi.',
-      'Melalui sinergi antara guru, pembina tahfidz, serta komunikasi erat bersama orang tua, kami memastikan setiap siswa merasa aman, dihargai, dan terarah potensinya.',
+      'Melalui sinergi antara guru, pembina ekstrakurikuler, serta komunikasi erat bersama orang tua, kami memastikan setiap siswa merasa aman, dihargai, dan terarah potensinya.',
     ],
   },
   vision:
     'Menjadi Madrasah Tsanawiyah unggulan yang melahirkan generasi remaja beriman kokoh, berakhlak karimah, unggul dalam prestasi akademik & sains, serta terampil menghadapi era digital.',
   missions: [
     'Menyelenggarakan pembelajaran terpadu berbasis Kurikulum Merdeka dan Kementerian Agama RI secara aktif dan menyenangkan.',
-    'Membiasakan budaya ibadah harian (Shalat Dhuha & Dzuhur berjamaah), tadarus, serta target tahfidz Al-Qur’an minimal 3 Juz.',
+    'Membiasakan budaya ibadah harian (Shalat Dhuha & Dzuhur berjamaah), tadarus pagi, serta pembinaan akhlak mulia.',
     'Mengembangkan potensi akademik, Klinik Olimpiade Sains Madrasah (KSM), literasi digital, serta kemampuan Bahasa Arab dan Inggris.',
     'Membangun lingkungan madrasah yang aman, anti-perundungan, disiplin, dan bermitra erat dengan orang tua wali murid.',
   ],
@@ -58,8 +58,8 @@ export const foundationInfo = {
       icon: 'GraduationCap',
     },
     {
-      title: 'Pembiasaan Ibadah & Tahfidz',
-      desc: 'Shalat Dhuha & Dzuhur berjamaah, tadarus pagi, kajian kitab dasar, serta target hafalan Juz 30, 29, dan 28.',
+      title: 'Pembiasaan Ibadah & Akhlak',
+      desc: 'Shalat Dhuha & Dzuhur berjamaah, tadarus pagi, kajian kitab dasar, serta pembinaan karakter islami.',
       icon: 'BookOpen',
     },
     {
@@ -68,8 +68,8 @@ export const foundationInfo = {
       icon: 'HeartHandshake',
     },
     {
-      title: 'Aktif Organisasi & Prestasi',
-      desc: 'Pembinaan OSIS, Pramuka, Klinik Olimpiade KSM, Muhadhoroh 3 bahasa, dan beragam ekstrakurikuler bakat.',
+      title: 'Unggul Prestasi Olahraga (Voli & Futsal)',
+      desc: 'Juara 3 Voli Putri Tingkat Provinsi Jawa Barat, Juara 1 Voli Putra & Putri se-Kabupaten Cianjur, serta Juara Futsal Putra se-Kabupaten Cianjur.',
       icon: 'Sparkles',
     },
   ],
@@ -82,7 +82,7 @@ export const foundationInfo = {
   sharedFacilities: [
     {
       name: 'Masjid Jami’ Al-Manshuriyah',
-      desc: 'Pusat ibadah berjamaah, shalat Dhuha & Dzuhur, kultum siswa, dan kegiatan tahfidz.',
+      desc: 'Pusat ibadah berjamaah, shalat Dhuha & Dzuhur, kultum siswa, dan kegiatan keagamaan.',
       image: '/images/gallery/yayasan-kampus.jpg',
     },
     {
@@ -93,17 +93,17 @@ export const foundationInfo = {
     {
       name: 'Laboratorium Komputer & Multimedia',
       desc: 'Fasilitas praktik Informatika, literasi digital, dan pelaksanaan Asesmen Berbasis Komputer.',
-      image: '/images/gallery/ma-multimedia.jpg',
+      image: '/images/programs/program-futsal.jpg',
     },
     {
       name: 'Perpustakaan & Pojok Literasi',
       desc: 'Koleksi buku pelajaran, referensi olimpiade, kitab keislaman, dan area baca nyaman.',
-      image: '/images/gallery/ma-prestasi.jpg',
+      image: '/images/gallery/posmad-2026.jpg',
     },
     {
       name: 'Lapangan Olahraga & Upacara',
       desc: 'Area futsal, basket, pencak silat, upacara bendera, serta kegiatan Pramuka Penggalang.',
-      image: '/images/gallery/mi-pramuka.jpg',
+      image: '/images/uniforms/seragam-pramuka.jpg',
     },
     {
       name: 'Kantin Sehat & Ruang UKS',
@@ -129,7 +129,7 @@ export const units = {
     gradientClass: 'from-sky-600 via-blue-600 to-cyan-600',
     buttonClass: 'bg-sky-600 hover:bg-sky-700 text-white',
     whatsappAdmin: '6281234567892',
-    adminName: 'Pak Hendra (Admin SPMB MTs)',
+    adminName: 'Pak Awow (Admin SPMB MTs)',
     headmaster: {
       name: 'Opay Sopandi, S.Pd',
       title: 'Kepala MTs Al-Manshuriyah',
@@ -138,26 +138,30 @@ export const units = {
     },
     curriculum: [
       'Kurikulum Merdeka & Kementerian Agama RI (IPA, Matematika, Bahasa, PAI Lengkap)',
-      'Program Tahfidz Al-Qur’an (Target 3 Juz: Juz 30, 29, 28)',
+      'Pembiasaan Ibadah Harian (Shalat Dhuha, Dzuhur Berjamaah & Tadarus)',
       'Kajian Kitab Dasar (Aqidatul Awam, Safinatun Najah, Ta’lim Muta’allim)',
       'Informatika, Literasi Digital Sehat & Pembiasaan Bahasa Arab–Inggris',
     ],
     programs: [
       {
-        title: 'Klinik Olimpiade (KSM)',
-        desc: 'Pembinaan intensif Matematika, IPA, dan IPS terintegrasi nilai Islam untuk kompetisi tingkat kota hingga nasional.',
+        title: 'Pembinaan Bola Voli (Putra & Putri)',
+        desc: 'Latihan rutin terstruktur bersama pelatih berpengalaman untuk mencetak atlet berprestasi tingkat Kabupaten hingga Provinsi.',
+        image: '/images/programs/program-voli.jpg',
       },
       {
-        title: 'English & Arabic Club',
-        desc: 'Latihan pidato (Muhadhoroh) 3 bahasa: Indonesia, Arab, dan Inggris setiap pekan.',
+        title: 'Tim Futsal & Badminton Prestasi',
+        desc: 'Pembinaan teknik, strategi, dan mental bertanding yang rutin meraih juara di ajang POSMAD, HAB Kemenag, dan turnamen pelajar.',
+        image: '/images/programs/program-futsal.jpg',
       },
       {
-        title: 'Pesantren Kilat & MABIT',
-        desc: 'Malam Bina Iman dan Taqwa untuk melatih kemandirian, ukhuwah, dan kedisiplinan ibadah siswa.',
+        title: 'Sanggar Tari ALMAN',
+        desc: 'Pembinaan seni tari tradisional dan kreasi islami untuk mengasah bakat, keluwesan, dan kepercayaan diri siswi di berbagai pentas seni.',
+        image: '/images/programs/program-tari.jpg',
       },
       {
-        title: 'Bimbingan Konseling Remaja',
-        desc: 'Pendampingan psikologis, etika pergaulan islami, manajemen waktu, dan pemetaan bakat.',
+        title: 'Asrama & Pondok Pesantren',
+        desc: 'Fasilitas pondok pesantren yang nyaman dan terawasi bagi siswa-siswi yang tempat tinggalnya jauh dari madrasah.',
+        image: '/images/programs/program-mabit.jpg',
       },
     ],
     extracurriculars: [
@@ -168,7 +172,7 @@ export const units = {
       'Jurnalistik & Fotografi Sekolah',
       'PMR (Palang Merah Remaja)',
       'KIR (Karya Ilmiah Remaja)',
-      'Tahfidz & Tilawah',
+      'Tilawah & Seni Baca Al-Qur’an',
     ],
     schedule: [
       { time: '06.45 – 07.20', activity: 'Apel Pagi, Shalat Dhuha & Tadarus Al-Qur’an' },
@@ -180,10 +184,10 @@ export const units = {
     ],
     achievements: [
       'Juara 3 PORSENI Madrasah MTs Tingkat Provinsi Jawa Barat 2026 di Tasikmalaya',
-      'Grand Final Olimpiade Bahasa Inggris Tingkat Provinsi Jawa Barat (Keysha Bagja Munggaran, Kelas VIIF) 2026',
+      'Grand Final Olimpiade Bahasa Inggris Tingkat Provinsi Jawa Barat (Keysha Bagja Munggaranti, Kelas VIIF) 2026',
       'Juara 2 Badminton Putri HAB Kemenag Ke-81 Wilayah 2 Kecamatan Pagelaran 2026',
       'Medali Perak Kompetisi Sains Madrasah (KSM) IPA Terintegrasi Tingkat Provinsi 2025',
-      'Juara 1 Lomba Pidato Bahasa Arab Tingkat Jabodetabek 2025',
+      'Juara 1 Lomba Pidato Bahasa Arab Tingkat Kabupaten Cianjur 2025',
       'Juara 2 Turnamen Futsal Pelajar SMP/MTs Se-Kabupaten 2026',
       'Juara Umum Lomba Pramuka Penggalang Tingkat Kwartir Ranting 2026',
     ],
@@ -207,7 +211,7 @@ export const units = {
         title: 'Olimpiade Bahasa Inggris — Olimpiade Obor Langit Tingkat Provinsi Jawa Barat',
         level: 'Provinsi Jawa Barat',
         category: 'Akademik',
-        winner: 'Keysha Bagja Munggaran (Kelas VIIF)',
+        winner: 'Keysha Bagja Munggaranti (Kelas VIIF)',
         description:
           'Berhasil lolos ke babak Grand Final Tingkat Provinsi Jawa Barat pada ajang Olimpiade Obor Langit mata pelajaran Bahasa Inggris.',
         image: '/images/gallery/keysha-olimpiade.jpg',
@@ -222,7 +226,7 @@ export const units = {
         winner: 'Tim Badminton Putri MTs Al-Manshuriyah',
         description:
           'Meraih Juara 2 cabang Badminton Putri pada peringatan Hari Amal Bakti (HAB) Kemenag Ke-81 Wilayah 2 Kecamatan Pagelaran (23–24 November 2026).',
-        image: '/images/gallery/ma-prestasi.jpg',
+        image: '/images/gallery/posmad-2026.jpg',
       },
       {
         id: 'ach-1',
@@ -233,8 +237,8 @@ export const units = {
         category: 'Pramuka',
         winner: 'Regu Inti Pramuka MTs Al-Manshuriyah',
         description:
-          'Meraih piala bergilir setelah memenangkan kategori PBB, pionering, sandi morse, dan kekompakan regu di lapangan Sukamaju.',
-        image: '/images/gallery/mi-pramuka.jpg',
+          'Meraih piala bergilir setelah memenangkan kategori PBB, pionering, sandi morse, dan kekompakan regu di lapangan Pagelaran.',
+        image: '/images/uniforms/seragam-pramuka.jpg',
       },
       {
         id: 'ach-2',
@@ -246,7 +250,7 @@ export const units = {
         winner: 'Tim Futsal MTs Al-Manshuriyah',
         description:
           'Menembus babak final setelah mengalahkan 16 tim pelajar tingkat SMP/MTs dan membawa pulang trofi juara 2.',
-        image: '/images/gallery/ma-prestasi.jpg',
+        image: '/images/gallery/posmad-2026.jpg',
       },
       {
         id: 'ach-3',
@@ -334,7 +338,7 @@ export const units = {
         id: 'st-8',
         name: 'Ust. Abdurrahman Hakim, S.Pd.I',
         category: 'Guru',
-        role: 'Koordinator Tahfidz & Fiqih',
+        role: 'Guru Fiqih & Pembina Keagamaan',
         homeroomClass: '',
         photo: '',
       },
@@ -375,7 +379,7 @@ export const newsItems = [
   {
     id: 107,
     category: 'MTs',
-    date: 'Juli 2026',
+    date: '15 Juli 2026',
     title: 'Kebersamaan MPLS 2026: Makan Bersama & Shalat Berjamaah',
     excerpt:
       'Peserta didik baru MTs Al-Manshuriyah 2026 mengisi energi dengan makan bersama dan melaksanakan shalat berjamaah di sela kegiatan MPLS.',
@@ -389,7 +393,7 @@ export const newsItems = [
   {
     id: 106,
     category: 'MTs',
-    date: 'Juli 2026',
+    date: '15 Juli 2026',
     title: 'Penutupan MPLS MTs Al-Manshuriyah 2026 Berjalan Lancar',
     excerpt:
       'Kegiatan Masa Pengenalan Lingkungan Sekolah (MPLS) MTs Al-Manshuriyah 2026 resmi ditutup dengan penuh kegembiraan dan kebersamaan.',
@@ -483,7 +487,7 @@ export const newsItems = [
     content: [
       'MTs Al-Manshuriyah resmi membuka Sistem Penerimaan Murid Baru (SPMB) Gelombang 1 untuk Tahun Ajaran 2027/2028 mulai 1 Desember 2026 hingga 28 Februari 2027.',
       'Calon siswa lulusan SD/MI dapat mendaftar secara praktis melalui halaman SPMB website ini atau berkonsultasi langsung via WhatsApp dengan Admin SPMB MTs.',
-      'Pada Gelombang 1 tersedia potongan Uang Pengembangan 30%, gratis seragam olahraga, serta jalur khusus beasiswa tahfidz dan prestasi akademik.',
+      'Pada Gelombang 1 tersedia potongan Uang Pengembangan 30%, gratis seragam olahraga, serta jalur khusus beasiswa prestasi olahraga dan akademik.',
     ],
     highlight: true,
     image: '/images/gallery/yayasan-kampus.jpg',
@@ -512,7 +516,7 @@ export const newsItems = [
       'Wakil Kepala Bidang Kesiswaan bersama pembina OSIS menyelenggarakan kegiatan LDKS bertema “Pemimpin Muda Berakhlak & Inovatif” di lingkungan kampus MTs Al-Manshuriyah.',
       'Para peserta mendapatkan materi public speaking, penyusunan program kerja madrasah, hingga simulasi kerja tim.',
     ],
-    image: '/images/gallery/mi-pramuka.jpg',
+    image: '/images/uniforms/seragam-pramuka.jpg',
   },
   {
     id: 4,
@@ -525,7 +529,7 @@ export const newsItems = [
       'Sebanyak 58 siswa kelas 8 dan 9 mengikuti prosesi uji publik dan wisuda tahfidz Al-Qur’an di hadapan para orang tua wali murid.',
       'Dalam kesempatan yang sama, madrasah juga memberikan apresiasi kepada tim Muhadhoroh yang berhasil meraih juara 1 lomba pidato Bahasa Arab tingkat Jabodetabek.',
     ],
-    image: '/images/gallery/ma-prestasi.jpg',
+    image: '/images/gallery/posmad-2026.jpg',
   },
 ];
 
@@ -579,7 +583,7 @@ export const ppdbInfo = {
       'Fotokopi Rapor kelas 5 & 6 yang dilegalisir',
       'Fotokopi Akta Kelahiran, Kartu Keluarga (2 lembar), dan bukti NISN',
       'Pas foto berwarna ukuran 3x4 sebanyak 4 lembar',
-      'Fotokopi piagam/sertifikat prestasi atau tahfidz (jika mendaftar jalur beasiswa)',
+      'Fotokopi piagam/sertifikat prestasi akademik atau olahraga (jika mendaftar jalur prestasi)',
     ],
   },
 };
@@ -592,7 +596,7 @@ export const galleryItems = [
     date: 'November 2026',
     title: 'Suasana Pagi Lingkungan Kampus & Masjid MTs Al-Manshuriyah',
     caption:
-      'Lingkungan belajar asri, bersih, dan nyaman dengan Masjid Jami’ sebagai pusat pembiasaan shalat berjamaah dan tahfidz.',
+      'Lingkungan belajar asri, bersih, dan nyaman dengan Masjid Jami’ sebagai pusat pembiasaan shalat berjamaah dan kegiatan keagamaan.',
     image: '/images/gallery/yayasan-kampus.jpg',
   },
   {
@@ -613,7 +617,7 @@ export const galleryItems = [
     title: 'Apresiasi Juara Kompetisi Akademik & Sains Siswa',
     caption:
       'Siswa-siswi MTs Al-Manshuriyah terus menorehkan prestasi membanggakan di tingkat kabupaten hingga provinsi.',
-    image: '/images/gallery/ma-prestasi.jpg',
+    image: '/images/gallery/posmad-2026.jpg',
   },
   {
     id: 'gal-4',
@@ -623,7 +627,7 @@ export const galleryItems = [
     title: 'Pembelajaran Informatika & Desain di Lab Komputer',
     caption:
       'Membekali siswa MTs dengan keterampilan teknologi digital, pemrograman dasar, dan desain kreatif.',
-    image: '/images/gallery/ma-multimedia.jpg',
+    image: '/images/programs/program-futsal.jpg',
   },
   {
     id: 'gal-5',
@@ -633,6 +637,6 @@ export const galleryItems = [
     title: 'Kegiatan Pramuka & Permainan Kekompakan di Lapangan',
     caption:
       'Melatih jiwa kepemimpinan, kerja sama tim, dan kedisiplinan siswa melalui aktivitas kepramukaan.',
-    image: '/images/gallery/mi-pramuka.jpg',
+    image: '/images/uniforms/seragam-pramuka.jpg',
   },
 ];

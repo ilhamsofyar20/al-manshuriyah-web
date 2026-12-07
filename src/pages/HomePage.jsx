@@ -20,6 +20,7 @@ import { useSchoolData } from '../context/useSchoolData';
 import NewsModal from '../components/NewsModal';
 import GalleryModal from '../components/GalleryModal';
 import StaffAvatar from '../components/StaffAvatar';
+import Reveal from '../components/Reveal';
 
 const pillarIcons = {
   GraduationCap,
@@ -76,6 +77,7 @@ export default function HomePage() {
               <img
                 src={slide.image}
                 alt={slide.title || 'Banner MTs Al-Manshuriyah'}
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent" />
@@ -144,7 +146,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Copy */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-6 animate-fade-up">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 text-xs sm:text-sm font-bold">
                 <Sparkles className="w-4 h-4 text-amber-600" />
                 <span>SPMB MTs Al-Manshuriyah {ppdbInfo.academicYear} Telah Dibuka</span>
@@ -182,17 +184,17 @@ export default function HomePage() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-600" />
-                  Kurikulum Merdeka & Kemenag
+                  Juara Voli &amp; Futsal (Kabupaten – Provinsi)
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-600" />
-                  Target Tahfidz 3 Juz
+                  Kurikulum Merdeka &amp; Kemenag
                 </span>
               </div>
             </div>
 
             {/* Hero Visual Card (Ringkasan MTs Al-Manshuriyah) */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 animate-fade-up-delay-1">
               <div className="relative rounded-3xl bg-white/95 border border-amber-200/80 shadow-xl p-6 sm:p-7 space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-100 pb-4">
                   <div className="flex items-center gap-3">
@@ -228,7 +230,7 @@ export default function HomePage() {
                 <div className="rounded-2xl bg-sky-50 border border-sky-100 p-4 flex items-center justify-between gap-3 text-xs sm:text-sm">
                   <div>
                     <p className="text-sky-900 font-bold">SPP Mulai {mtsUnit.feeSummary.spp}</p>
-                    <p className="text-xs text-slate-600">Tersedia jalur beasiswa prestasi & tahfidz</p>
+                    <p className="text-xs text-slate-600">Tersedia jalur beasiswa prestasi &amp; olahraga</p>
                   </div>
                   <Link
                     to="/SPMB"
@@ -274,31 +276,47 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Reveal>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {mtsUnit.programs.map((prog, idx) => (
               <div
                 key={prog.title}
-                className="rounded-3xl bg-white border border-amber-200/80 p-6 shadow-xs hover:shadow-lg hover:border-sky-300 transition-all flex flex-col justify-between space-y-4"
+                className="group rounded-3xl bg-white border border-amber-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:border-sky-300 card-motion flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <span className="inline-flex w-10 h-10 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-sm items-center justify-center">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="text-lg font-extrabold text-slate-900">{prog.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{prog.desc}</p>
+                <div>
+                  {prog.image && (
+                    <div className="h-40 w-full overflow-hidden bg-slate-100">
+                      <img
+                        src={prog.image}
+                        alt={prog.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6 space-y-3">
+                    <span className="inline-flex w-9 h-9 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-sm items-center justify-center">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-lg font-extrabold text-slate-900">{prog.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{prog.desc}</p>
+                  </div>
                 </div>
-                <Link
-                  to="/program"
-                  className="text-xs font-bold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1"
-                >
-                  Selengkapnya <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="px-6 pb-6">
+                  <Link
+                    to="/program"
+                    className="text-xs font-bold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1"
+                  >
+                    Selengkapnya <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             ))}
-          </div>
+            </div>
+          </Reveal>
 
           {/* Highlight Prestasi & Ekstrakurikuler */}
-          <div className="rounded-3xl bg-gradient-to-r from-sky-700 via-blue-700 to-cyan-700 text-white p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <Reveal delay={100}>
+            <div className="rounded-3xl bg-gradient-to-r from-sky-700 via-blue-700 to-cyan-700 text-white p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-amber-200">
                 <Trophy className="w-4 h-4" />
@@ -329,84 +347,13 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. KEUNGGULAN & SAMBUTAN KEPALA MADRASAH */}
-      <section className="py-16 md:py-20 bg-[#FEF9EE] border-y border-amber-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* 4 Pillars */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
-                <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">
-                  Mengapa MTs Al-Manshuriyah?
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  Pendidikan Hangat yang Memadukan Iman, Sains, dan Adab
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {foundationInfo.pillars.map((pillar) => {
-                  const Icon = pillarIcons[pillar.icon] || Sparkles;
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="p-5 rounded-2xl bg-white border border-amber-200/70 shadow-xs space-y-2.5"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <h3 className="font-bold text-slate-900">{pillar.title}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{pillar.desc}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Headmaster Greeting Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white border border-amber-200 p-7 shadow-md space-y-5 relative">
-                <Quote className="w-10 h-10 text-amber-300" />
-                <p className="text-base sm:text-lg font-bold text-sky-900 leading-relaxed">
-                  “{foundationInfo.chairman.quote}”
-                </p>
-                <div className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                  {foundationInfo.chairman.message.slice(1).map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
-                <div className="pt-4 border-t border-amber-100 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <StaffAvatar
-                      name={mtsUnit.headmaster.name}
-                      photo={headmasterRecord?.photo}
-                      sizeClass="w-12 h-12 text-sm"
-                    />
-                    <div>
-                      <p className="font-bold text-slate-900 text-sm">
-                        {mtsUnit.headmaster.name}
-                      </p>
-                      <p className="text-xs text-slate-500">{mtsUnit.headmaster.title}</p>
-                    </div>
-                  </div>
-                  <Link
-                    to="/profil"
-                    className="text-xs font-bold text-sky-700 hover:text-sky-800 shrink-0"
-                  >
-                    Profil Lengkap →
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 5. BERITA & AGENDA TERBARU */}
-      <section className="py-16 md:py-20 bg-[#FFFDF7]">
+      <section className="py-10 md:py-12 bg-[#FFFDF7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
@@ -427,8 +374,8 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {newsItems.slice(0, 4).map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {newsItems.slice(0, 3).map((item) => (
               <article
                 key={item.id}
                 onClick={() => setActiveNews(item)}
@@ -495,7 +442,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {galleryItems.slice(0, 5).map((item, idx) => (
+            {galleryItems.slice(0, 4).map((item, idx) => (
               <figure
                 key={item.id}
                 onClick={() => setActiveGalleryIdx(idx)}
@@ -567,7 +514,7 @@ export default function HomePage() {
 
       <NewsModal item={activeNews} onClose={() => setActiveNews(null)} />
       <GalleryModal
-        items={galleryItems.slice(0, 5)}
+        items={galleryItems.slice(0, 4)}
         currentIndex={activeGalleryIdx}
         onClose={() => setActiveGalleryIdx(null)}
         onNavigate={(nextIdx) => setActiveGalleryIdx(nextIdx)}
