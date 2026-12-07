@@ -40,16 +40,16 @@ export default function GalleryModal({ items, currentIndex, onClose, onNavigate 
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-sky-50 border-b border-sky-100">
-          <div className="flex items-center gap-2.5 text-xs font-bold">
-            <span className="px-2.5 py-1 rounded-full bg-sky-600 text-white">
+        <div className="flex items-start sm:items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-sky-50 border-b border-sky-100">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-sky-600 text-white whitespace-nowrap">
               {item.category}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 whitespace-nowrap">
               {item.tag}
             </span>
             <span className="inline-flex items-center gap-1 text-slate-500 font-medium">
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
               {item.date}
             </span>
           </div>
@@ -68,7 +68,7 @@ export default function GalleryModal({ items, currentIndex, onClose, onNavigate 
           <img
             src={item.image}
             alt={item.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
 
           {items.length > 1 && (

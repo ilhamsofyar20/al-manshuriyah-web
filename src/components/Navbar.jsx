@@ -7,6 +7,7 @@ export default function Navbar() {
   const { foundationInfo, ppdbInfo } = useSchoolData();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
   const location = useLocation();
 
   const isProfileActive = location.pathname.startsWith('/profil');
@@ -189,36 +190,47 @@ export default function Navbar() {
           </NavLink>
 
           <div className="px-3 py-2.5 bg-sky-50/70 rounded-xl border border-sky-100 space-y-1.5">
-            <p className="text-xs font-bold uppercase tracking-wider text-sky-800 px-1">
-              Profil Madrasah
-            </p>
-            <NavLink
-              to="/profil"
-              end
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `block px-3 py-2 rounded-lg text-sm font-semibold ${
-                  isActive
-                    ? 'bg-sky-600 text-white'
-                    : 'bg-white text-slate-800 border border-amber-100'
-                }`
-              }
+            <button
+              type="button"
+              onClick={() => setMobileProfileOpen((v) => !v)}
+              className="w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-sky-800 px-1 py-0.5 cursor-pointer"
             >
-              Profil, Visi & Misi
-            </NavLink>
-            <NavLink
-              to="/profil/guru-staff"
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `block px-3 py-2 rounded-lg text-sm font-semibold ${
-                  isActive
-                    ? 'bg-sky-600 text-white'
-                    : 'bg-white text-slate-800 border border-amber-100'
-                }`
-              }
-            >
-              Guru, Wali Kelas & Staff TU
-            </NavLink>
+              <span>Profil Madrasah</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${mobileProfileOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+            {mobileProfileOpen && (
+              <>
+                <NavLink
+                  to="/profil"
+                  end
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-3 py-2 rounded-lg text-sm font-semibold ${
+                      isActive
+                        ? 'bg-sky-600 text-white'
+                        : 'bg-white text-slate-800 border border-amber-100'
+                    }`
+                  }
+                >
+                  Profil, Visi & Misi
+                </NavLink>
+                <NavLink
+                  to="/profil/guru-staff"
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `block px-3 py-2 rounded-lg text-sm font-semibold ${
+                      isActive
+                        ? 'bg-sky-600 text-white'
+                        : 'bg-white text-slate-800 border border-amber-100'
+                    }`
+                  }
+                >
+                  Guru, Wali Kelas & Staff TU
+                </NavLink>
+              </>
+            )}
           </div>
 
           <NavLink to="/program" onClick={() => setMobileOpen(false)} className={mobileLinkClass}>
