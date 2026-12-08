@@ -186,8 +186,15 @@ export function SchoolDataProvider({ children }) {
           unitData.programs = defaultUnits.mts.programs;
         }
         if (Array.isArray(unitData.achievementItems)) {
+          let deletedAchIds = [];
+          try {
+            deletedAchIds = JSON.parse(localStorage.getItem('mts_deleted_ach_ids') || '[]');
+          } catch {
+            deletedAchIds = [];
+          }
           const extraAch = (defaultUnits.mts.achievementItems || []).filter(
             (d) =>
+              !deletedAchIds.includes(d.id) &&
               !unitData.achievementItems.some((r) => r.id === d.id || r.title === d.title)
           );
           unitData.achievementItems = [...extraAch, ...unitData.achievementItems];
@@ -510,6 +517,17 @@ export function SchoolDataProvider({ children }) {
   // --- UPDATE PROFIL UNIT MTs ---
   const saveUnit = async (_unitId, updatedUnit) => {
     const nextUnit = { ...units.mts, ...updatedUnit, id: 'mts' };
+    if (Array.isArray(updatedUnit.achievementItems)) {
+      try {
+        const remainingIds = new Set(updatedUnit.achievementItems.map((a) => a.id));
+        const deletedDefaults = (defaultUnits.mts.achievementItems || [])
+          .filter((d) => !remainingIds.has(d.id))
+          .map((d) => d.id);
+        localStorage.setItem('mts_deleted_ach_ids', JSON.stringify(deletedDefaults));
+      } catch {
+        // Abaikan jika localStorage tidak tersedia
+      }
+    }
     if (supabase) {
       const { error } = await supabase
         .from('units')

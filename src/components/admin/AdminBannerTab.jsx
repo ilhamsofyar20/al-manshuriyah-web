@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, Image as ImageIcon, Plus, Save, Trash2, Upload } from 'lucide-react';
+import { ArrowDown, ArrowUp, Image as ImageIcon, Pencil, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 
 export default function AdminBannerTab({ onNotify }) {
@@ -11,6 +11,7 @@ export default function AdminBannerTab({ onNotify }) {
       : (galleryItems || []).filter((item) => item?.image).slice(0, 5);
 
   const [slides, setSlides] = useState(initialSlides);
+  const [editingIdx, setEditingIdx] = useState(null);
   const [newSlide, setNewSlide] = useState({
     title: '',
     tag: 'Kegiatan MTs',
@@ -35,23 +36,56 @@ export default function AdminBannerTab({ onNotify }) {
     }
   };
 
-  const handleAddSlide = (e) => {
+  const handleAddSlide = async (e) => {
     e.preventDefault();
     if (!newSlide.image) {
       onNotify('Silakan upload foto banner terlebih dahulu.', 'error');
       return;
     }
-    setSlides((prev) => [
-      ...prev,
-      {
-        id: `banner-${Date.now()}`,
-        title: newSlide.title.trim() || 'MTs Al-Manshuriyah',
-        tag: newSlide.tag.trim(),
-        caption: newSlide.caption.trim(),
-        image: newSlide.image,
-      },
-    ]);
+    const slideData = {
+      id: editingIdx !== null ? slides[editingIdx]?.id || `banner-${Date.now()}` : `banner-${Date.now()}`,
+      title: newSlide.title.trim() || 'MTs Al-Manshuriyah',
+      tag: newSlide.tag.trim(),
+      caption: newSlide.caption.trim(),
+      image: newSlide.image,
+    };
+    const nextSlides =
+      editingIdx !== null
+        ? slides.map((s, i) => (i === editingIdx ? slideData : s))
+        : [...slides, slideData];
+
+    setSlides(nextSlides);
+    setEditingIdx(null);
     setNewSlide({ title: '', tag: 'Kegiatan MTs', caption: '', image: '' });
+
+    setSaving(true);
+    try {
+      await saveFoundationInfo({
+        ...foundationInfo,
+        bannerSlides: nextSlides,
+      });
+      onNotify(
+        editingIdx !== null
+          ? 'Slide banner berhasil diperbarui dan disimpan.'
+          : 'Slide banner baru berhasil ditambahkan dan disimpan.'
+      );
+    } catch (err) {
+      onNotify(err.message || 'Gagal menyimpan banner.', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleStartEdit = (idx) => {
+    const target = slides[idx];
+    setEditingIdx(idx);
+    setNewSlide({
+      title: target.title || '',
+      tag: target.tag || '',
+      caption: target.caption || '',
+      image: target.image || '',
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleMove = (idx, dir) => {
@@ -106,10 +140,29 @@ export default function AdminBannerTab({ onNotify }) {
         onSubmit={handleAddSlide}
         className="rounded-2xl bg-white border border-amber-200 p-5 space-y-4"
       >
-        <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-          <Plus className="w-4 h-4 text-sky-600" />
-          Tambah Foto Banner Baru
-        </h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            {editingIdx !== null ? (
+              <Pencil className="w-4 h-4 text-sky-600" />
+            ) : (
+              <Plus className="w-4 h-4 text-sky-600" />
+            )}
+            {editingIdx !== null ? 'Edit Slide Banner' : 'Tambah Foto Banner Baru'}
+          </h3>
+          {editingIdx !== null && (
+            <button
+              type="button"
+              onClick={() => {
+                setEditingIdx(null);
+                setNewSlide({ title: '', tag: 'Kegiatan MTs', caption: '', image: '' });
+              }}
+              className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+              Batal Edit
+            </button>
+          )}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-600 mb-1">Judul Banner *</label>
@@ -176,8 +229,8 @@ export default function AdminBannerTab({ onNotify }) {
             type="submit"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
-            Tambahkan ke Daftar
+            {editingIdx !== null ? <Save className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            {editingIdx !== null ? 'Perbarui Slide' : 'Tambahkan ke Daftar'}
           </button>
         </div>
       </form>
@@ -218,6 +271,14 @@ export default function AdminBannerTab({ onNotify }) {
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleStartEdit(idx)}
+                    className="p-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 cursor-pointer"
+                    title="Edit slide"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleMove(idx, -1)}

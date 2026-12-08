@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { Pencil, Plus, Trash2, Upload, X } from 'lucide-react';
+import { Pencil, Plus, Save, Trash2, Upload, X } from 'lucide-react';
 import { useSchoolData } from '../../context/useSchoolData';
 
 const emptyForm = {
@@ -202,9 +202,19 @@ export default function AdminNewsTab({ onNotify }) {
 
       {/* Daftar Berita */}
       <div className="lg:col-span-7 space-y-3">
-        <h2 className="text-lg font-extrabold text-slate-900">
-          Daftar Berita MTs ({newsItems.length})
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-extrabold text-slate-900">
+            Daftar Berita MTs ({newsItems.length})
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNotify('Semua perubahan daftar berita sudah tersimpan.')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
+          >
+            <Save className="w-3.5 h-3.5" />
+            Simpan Perubahan
+          </button>
+        </div>
         {newsItems.map((item) => (
           <div
             key={item.id}

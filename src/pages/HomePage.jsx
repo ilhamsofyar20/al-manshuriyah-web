@@ -59,11 +59,11 @@ export default function HomePage() {
     <div>
       {/* 0. AUTO-SLIDING PHOTO BANNER */}
       {loading ? (
-        <section className="w-full h-[260px] sm:h-[340px] lg:h-[420px] bg-slate-200 animate-pulse border-b border-amber-200/60" />
+        <section className="w-full aspect-[16/9] sm:aspect-[16/6] lg:aspect-[16/5] max-h-[600px] bg-slate-200 animate-pulse border-b border-amber-200/60" />
       ) : (
         bannerSlides.length > 0 && (
         <section
-          className="relative w-full h-[260px] sm:h-[340px] lg:h-[420px] overflow-hidden bg-slate-900 border-b border-amber-200/60"
+          className="relative w-full aspect-[16/9] sm:aspect-[16/6] lg:aspect-[16/5] max-h-[600px] overflow-hidden bg-slate-900 border-b border-amber-200/60"
           onMouseEnter={() => setBannerPaused(true)}
           onMouseLeave={() => setBannerPaused(false)}
         >
@@ -216,13 +216,33 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2.5">
-                  {mtsUnit.curriculum.map((item) => (
+                  {[
+                    {
+                      title: 'Islami & Berakhlak',
+                      desc: 'Membentuk karakter religius dan akhlak mulia.',
+                    },
+                    {
+                      title: 'Berprestasi',
+                      desc: 'Mendorong pencapaian akademik dan nonakademik.',
+                    },
+                    {
+                      title: 'Aktif & Sportif',
+                      desc: 'Mendukung pengembangan bakat olahraga.',
+                    },
+                    {
+                      title: 'Kreatif & Potensial',
+                      desc: 'Memberikan ruang untuk tumbuh dan berkarya.',
+                    },
+                  ].map((item) => (
                     <div
-                      key={item}
+                      key={item.title}
                       className="flex items-start gap-3 p-3 rounded-2xl bg-[#FFFDF7] border border-amber-100"
                     >
                       <CheckCircle2 className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-                      <span className="text-xs sm:text-sm font-medium text-slate-700">{item}</span>
+                      <div className="text-xs sm:text-sm">
+                        <p className="font-bold text-slate-900">{item.title}</p>
+                        <p className="text-slate-600">{item.desc}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -301,53 +321,11 @@ export default function HomePage() {
                     <p className="text-sm text-slate-600 leading-relaxed">{prog.desc}</p>
                   </div>
                 </div>
-                <div className="px-6 pb-6">
-                  <Link
-                    to="/program"
-                    className="text-xs font-bold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1"
-                  >
-                    Selengkapnya <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
               </div>
             ))}
             </div>
           </Reveal>
 
-          {/* Highlight Prestasi & Ekstrakurikuler */}
-          <Reveal delay={100}>
-            <div className="rounded-3xl bg-gradient-to-r from-sky-700 via-blue-700 to-cyan-700 text-white p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-amber-200">
-                <Trophy className="w-4 h-4" />
-                <span>Prestasi Terbaru Siswa MTs</span>
-              </div>
-              <ul className="space-y-2.5 text-sm text-sky-50">
-                {mtsUnit.achievements.slice(0, 3).map((ach) => (
-                  <li key={ach} className="flex items-start gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0 mt-1.5" />
-                    <span>{ach}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-              <Link
-                to="/prestasi"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-sky-900 hover:bg-amber-50 font-extrabold text-sm shadow-md"
-              >
-                Lihat Semua Prestasi & Foto
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/program"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm"
-              >
-                Kurikulum, Jadwal & Ekskul
-              </Link>
-            </div>
-          </div>
-          </Reveal>
         </div>
       </section>
 

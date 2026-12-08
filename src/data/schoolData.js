@@ -44,12 +44,13 @@ export const foundationInfo = {
     ],
   },
   vision:
-    'Menjadi Madrasah Tsanawiyah unggulan yang melahirkan generasi remaja beriman kokoh, berakhlak karimah, unggul dalam prestasi akademik & sains, serta terampil menghadapi era digital.',
+    'Menjadi Madrasah Tsanawiyah unggulan yang membentuk generasi Islami, berakhlak mulia, berprestasi, serta unggul dalam bidang akademik, olahraga, seni, dan pengembangan bakat di era modern.',
   missions: [
-    'Menyelenggarakan pembelajaran terpadu berbasis Kurikulum Merdeka dan Kementerian Agama RI secara aktif dan menyenangkan.',
-    'Membiasakan budaya ibadah harian (Shalat Dhuha & Dzuhur berjamaah), tadarus pagi, serta pembinaan akhlak mulia.',
-    'Mengembangkan potensi akademik, Klinik Olimpiade Sains Madrasah (KSM), literasi digital, serta kemampuan Bahasa Arab dan Inggris.',
-    'Membangun lingkungan madrasah yang aman, anti-perundungan, disiplin, dan bermitra erat dengan orang tua wali murid.',
+    'Menyelenggarakan pendidikan Islami yang mengintegrasikan nilai-nilai keagamaan, ilmu pengetahuan, dan pembentukan karakter peserta didik.',
+    'Mengembangkan potensi, minat, dan bakat siswa melalui berbagai kegiatan ekstrakurikuler di bidang olahraga, seni, dan keterampilan.',
+    'Mendorong prestasi siswa melalui pembinaan dan pendampingan secara berkelanjutan dalam bidang akademik maupun nonakademik, baik di tingkat daerah, provinsi, maupun nasional.',
+    'Mengoptimalkan pembinaan olahraga, khususnya bola voli dan futsal, sebagai wadah untuk membentuk siswa yang disiplin, sportif, percaya diri, dan berprestasi.',
+    'Membangun lingkungan madrasah yang aman, nyaman, religius, disiplin, kreatif, serta mendukung setiap siswa untuk berkembang sesuai potensinya.',
   ],
   pillars: [
     {

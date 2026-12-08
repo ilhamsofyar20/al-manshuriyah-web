@@ -25,6 +25,8 @@ export default function AdminGradesTab({ onNotify }) {
   const { studentGrades = [], saveStudentGrades } = useSchoolData();
   const [search, setSearch] = useState('');
   const [saving, setSaving] = useState(false);
+  const [subjectsList, setSubjectsList] = useState(DEFAULT_SUBJECTS);
+  const [newSubjectName, setNewSubjectName] = useState('');
 
   const [form, setForm] = useState({
     username: '',
@@ -34,6 +36,18 @@ export default function AdminGradesTab({ onNotify }) {
     semester: 'Ganjil 2026/2027',
     scores: createEmptyScores(),
   });
+
+  const handleAddSubject = () => {
+    const trimmed = newSubjectName.trim();
+    if (!trimmed) return;
+    if (subjectsList.some((s) => s.toLowerCase() === trimmed.toLowerCase())) {
+      onNotify('Mata pelajaran tersebut sudah ada di daftar.', 'error');
+      return;
+    }
+    setSubjectsList((prev) => [...prev, trimmed]);
+    setForm((prev) => ({ ...prev, scores: { ...prev.scores, [trimmed]: '' } }));
+    setNewSubjectName('');
+  };
 
   const handleAddStudent = async (e) => {
     e.preventDefault();
@@ -286,7 +300,7 @@ export default function AdminGradesTab({ onNotify }) {
             Input Nilai Mata Pelajaran (0 – 100, kosongkan jika belum ada nilai)
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {DEFAULT_SUBJECTS.map((mapel) => (
+            {subjectsList.map((mapel) => (
               <div
                 key={mapel}
                 className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7]"
@@ -310,6 +324,29 @@ export default function AdminGradesTab({ onNotify }) {
                 />
               </div>
             ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 mt-3">
+            <input
+              type="text"
+              value={newSubjectName}
+              onChange={(e) => setNewSubjectName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleAddSubject();
+                }
+              }}
+              placeholder="Tambah mata pelajaran lain (misal: Bahasa Sunda)"
+              className="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-amber-200 bg-[#FFFDF7] text-xs"
+            />
+            <button
+              type="button"
+              onClick={handleAddSubject}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Tambah Mapel
+            </button>
           </div>
         </div>
 
